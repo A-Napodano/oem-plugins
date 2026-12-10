@@ -7,6 +7,9 @@ Subcommands
   mixture   additive-effects index for several agents (sum of C/L)
   adjust    Brief and Scala adjustment of an OEL for an unusual work schedule
   sampsize  how many workers to sample from a group of N (chance of catching a high-exposure worker)
+  minvol    minimum air volume so the lab's quantitation limit is small enough relative to the OEL
+  sae       sampling and analytical error from analytical and pump coefficients of variation
+  convert   convert a result reported as an element to the compound (molecular-weight ratio)
 
 The OEL you pass in must come from the user's own current source (OSHA PEL, NIOSH REL,
 ACGIH TLV from their book, ...). This script never supplies a limit.
@@ -156,6 +159,30 @@ def cmd_sampsize(a):
     print(f"Sample all {N_} workers.")
 
 
+def cmd_minvol(a):
+    # LOQ in ug; E in mg/m3 (numerically equal to ug/L); F = expected fraction of the limit in the work area.
+    v = a.loq / (a.oel * a.fraction)
+    print(f"Minimum air volume = LOQ / (E x F) = {a.loq:g} / ({a.oel:g} x {a.fraction:g}) = {v:.4g} L")
+    print(f"At {a.fraction * 100:g}% of the limit, this volume puts the sample right at the LOQ. Aim for a concentration LOQ about one-tenth of the limit or lower when you can.")
+    print("Check the sampler's maximum volume and the method's breakthrough limit; the lab's procedure list gives recommended flow rates and volumes. A volume above the maximum means a more sensitive method or a different approach.")
+
+
+def cmd_sae(a):
+    sae = math.sqrt(a.cv_analytical ** 2 + a.cv_pump ** 2) * 1.645
+    print(f"SAE = sqrt(CVa^2 + CVp^2) x 1.645 = {sae:.4f}  ({sae * 100:.1f}%)   [CVa={a.cv_analytical:g}, CVp={a.cv_pump:g}]")
+    if a.result is not None and a.oel:
+        y = a.result / a.oel
+        print(f"Result/limit (Y) = {y:.3f};  Y - SAE = {y - sae:.3f};  Y + SAE = {y + sae:.3f}")
+        if y - sae > 1: print("Exceeds the limit with 95% confidence (one-sided) on this convention.")
+        elif y + sae <= 1: print("Under the limit with 95% confidence (one-sided) on this convention.")
+        else: print("Within the error band around the limit: not conclusive for this single result.")
+        print("Convention used in regulatory compliance work; confirm how your program applies SAE. Ask the laboratory for the analytical CV of your method. Use 0.05 for the pump CV if unknown.")
+
+
+def cmd_convert(a):
+    print(f"Result as compound = {a.result:g} x ({a.mw_compound:g} / {a.mw_element:g}) = {a.result * a.mw_compound / a.mw_element:.4g}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="cmd", required=True)
@@ -164,6 +191,9 @@ def main():
     t = sp.add_parser("twa"); t.add_argument("pair", nargs="+", help="conc:minutes, e.g. 0.8:240"); t.add_argument("--hours", type=float, default=8.0); t.set_defaults(f=cmd_twa)
     m = sp.add_parser("mixture"); m.add_argument("agent", nargs="+", help="conc:limit, e.g. 20:100"); m.set_defaults(f=cmd_mixture)
     j = sp.add_parser("adjust"); j.add_argument("--hours-day", type=float, required=True); j.add_argument("--hours-week", type=float); j.add_argument("--oel", type=float); j.set_defaults(f=cmd_adjust)
+    v = sp.add_parser("minvol"); v.add_argument("--loq", type=float, required=True, help="analytical LOQ in micrograms"); v.add_argument("--oel", type=float, required=True, help="limit in mg/m3"); v.add_argument("--fraction", type=float, default=0.1, help="expected exposure as a fraction of the limit (default 0.1)"); v.set_defaults(f=cmd_minvol)
+    s2 = sp.add_parser("sae"); s2.add_argument("--cv-analytical", type=float, required=True); s2.add_argument("--cv-pump", type=float, default=0.05); s2.add_argument("--result", type=float); s2.add_argument("--oel", type=float); s2.set_defaults(f=cmd_sae)
+    c = sp.add_parser("convert"); c.add_argument("result", type=float); c.add_argument("--mw-compound", type=float, required=True); c.add_argument("--mw-element", type=float, required=True); c.set_defaults(f=cmd_convert)
     z = sp.add_parser("sampsize"); z.add_argument("group", type=int); z.add_argument("--top", type=float, default=0.10); z.add_argument("--confidence", type=float, default=0.90); z.set_defaults(f=cmd_sampsize)
     a = p.parse_args(); a.f(a)
 

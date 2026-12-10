@@ -21,10 +21,10 @@ Paths below are relative to this skill's folder.
 
 ## Files in this skill
 
-- `references/seg-and-sampling.md`: forming SEGs, how many workers and days, random versus worst-case sampling, methods, non-detects. Read for Steps 2 and 4.
+- `references/seg-and-sampling.md`: forming SEGs, how many workers and days, working with the lab, sample types, volume and detection limits, measurement error, blanks and labeling, non-detects. Read for Steps 2 and 4.
 - `references/interpretation.md`: lognormal statistics, exposure categories, decision logic, TWA, STEL and ceiling, extended shifts, mixtures, skin notations. Read for Step 5.
 - `references/biological-monitoring.md`: when biological monitoring helps, timing, interpretation, privacy. Read for Step 6.
-- `scripts/exposure_stats.py`: the arithmetic. Standard library only. Run it instead of calculating by hand. Subcommands: `stats`, `twa`, `mixture`, `adjust`, `sampsize`. Quote non-detects in the shell, for example `"<0.05"`.
+- `scripts/exposure_stats.py`: the arithmetic. Standard library only. Run it instead of calculating by hand. Subcommands: `stats`, `twa`, `mixture`, `adjust`, `sampsize`, `minvol`, `sae`, `convert`. Quote non-detects in the shell, for example `"<0.05"`.
 - `assets/limits-notes-template.md`: where the user records limits from their own references. Keep the filled copy local.
 - `assets/exposure-summary-template.md`: the write-up shape.
 
@@ -67,7 +67,7 @@ For each agent in each SEG, fill the limit table from what the user supplies:
 
 ## Step 4: Sampling strategy
 
-Read `references/seg-and-sampling.md`. Recommend, per SEG: personal sampling of the highest-risk or randomly selected workers, number of workers (`scripts/exposure_stats.py sampsize N`), number of days and shifts, full-shift versus task or short-term sampling, method and analytical lab (the user's lab confirms method, flow rate, limit of detection and quantitation), and field blanks. Give a simple plan table. Mark sampling of contractor employees as the contractor's responsibility where the user's program says so.
+Read `references/seg-and-sampling.md`. Recommend, per SEG: personal sampling of the highest-risk or randomly selected workers, number of workers (`scripts/exposure_stats.py sampsize N`), number of days and shifts, full-shift versus task or short-term sampling, method and analytical lab (the user's lab confirms method, flow rate, limit of detection and quantitation), and field blanks. Check the minimum air volume against the limit of quantitation (`minvol`) and give the SAE for the method (`sae`). Tell the user to contact the laboratory's IH consultant before collecting. Give a simple plan table. Mark sampling of contractor employees as the contractor's responsibility where the user's program says so.
 
 ## Step 5: Interpret results
 
