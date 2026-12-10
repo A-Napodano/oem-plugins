@@ -1,4 +1,4 @@
-# coresident-plugins
+# oem-plugins
 
 Three Claude Code plugins shared for feedback.
 
@@ -11,10 +11,10 @@ Three Claude Code plugins shared for feedback.
 ## Install
 
 ```
-/plugin marketplace add <github-user>/coresident-plugins
-/plugin install field-epi-investigation@coresident-plugins
-/plugin install cerc-crisis-communicator@coresident-plugins
-/plugin install command-risk-brief@coresident-plugins
+/plugin marketplace add A-Napodano/oem-plugins
+/plugin install field-epi-investigation@oem-plugins
+/plugin install cerc-crisis-communicator@oem-plugins
+/plugin install command-risk-brief@oem-plugins
 ```
 
 Then `/reload-plugins`.

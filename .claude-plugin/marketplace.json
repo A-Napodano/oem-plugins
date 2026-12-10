@@ -1,5 +1,5 @@
 {
-  "name": "coresident-plugins",
+  "name": "oem-plugins",
   "owner": { "name": "A-Napodano" },
   "metadata": { "description": "Public health and command-briefing skills shared with co-residents for feedback." },
   "plugins": [
