@@ -26,6 +26,7 @@ The cycle has four phases for an individual exercise, sitting inside program man
 | Designing: scope, objectives, scenario, team, documents, logistics, safety, media | `references/design-development.md` |
 | Preparing for or running the event | `references/conduct.md` |
 | Building EEGs, training evaluators, analysing observations, writing the AAR | `references/evaluation.md` |
+| Has raw notes, a timeline or hotwash comments and wants a draft AAR/IP, or an after-action review of a real outbreak or incident | `references/notes-to-aar.md` (then `evaluation.md` sections 6 to 9) |
 | Turning findings into corrective actions, tracking them | `references/improvement-planning.md` |
 | Wanting a FEMA template, course, or official source | `references/resources.md` |
 | Needing a ready structure for a MSEL, EEG, AAR/IP or tracker | `assets/` (see "Templates" below) |

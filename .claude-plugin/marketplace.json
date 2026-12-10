@@ -46,6 +46,11 @@
       "name": "hseep-exercise-cycle",
       "source": "./plugins/hseep-exercise-cycle",
       "description": "Interactive coach for the HSEEP exercise cycle (design, conduct, evaluation, improvement planning) for tabletop, drill, functional and full-scale exercises, with MSEL, EEG and AAR/IP templates."
+    },
+    {
+      "name": "exposure-assessment",
+      "source": "./plugins/exposure-assessment",
+      "description": "Occupational exposure assessment: SEGs, sampling strategy, comparison to limits you supply, exposure categories, biological monitoring planning."
     }
   ]
 }

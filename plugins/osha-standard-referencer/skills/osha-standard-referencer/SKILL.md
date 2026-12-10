@@ -206,6 +206,12 @@ ALWAYS produce a reference block using this exact template:
 
 ---
 
+## Related skills
+
+If the user is deciding how to sample, how to group workers, or whether measured results are acceptable against a limit, hand off to the `exposure-assessment` skill if it is available; this skill supplies the standard, limit and surveillance trigger, and that one handles the sampling and interpretation. The `ih-site-visit` skill covers the walk-through and survey report.
+
+---
+
 ## Edge Cases and Flags
 
 **No specific OSHA standard exists**: State this explicitly. Apply GDC framework. Use NIOSH REL and/or ACGIH TLV as the benchmark for "recognized hazard." Note that medical surveillance is not required by regulation but may be indicated clinically or per DA Pam 40-503.

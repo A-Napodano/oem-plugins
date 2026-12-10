@@ -9,6 +9,10 @@ A working coach for the Homeland Security Exercise and Evaluation Program (HSEEP
 - "Draft exercise objectives and a MSEL for a mass-casualty drill."
 - "Build the evaluation guide and an after-action report from these notes."
 - "Set up a corrective action tracker for our findings."
+- "Here are my raw notes from the outbreak response. Draft an after-action report."
+
+## Notes to after-action report
+Paste raw evaluator notes, a timeline or hotwash comments and it builds a draft AAR/IP from them, traced to your notes, with proposed (not final) ratings and corrective actions. It also handles an after-action review of a real outbreak or incident. See `references/notes-to-aar.md`.
 
 ## What's inside
 Markdown and CSV templates (MSEL, EEG, AAR/IP, corrective action tracker, planning-meeting agendas) and a helper script for filling the official FEMA Word templates. The three official FEMA HSEEP 2020 templates are bundled as blank files (`assets/fema-official/`); the MSEL `.xls` includes FEMA's own Excel macros.

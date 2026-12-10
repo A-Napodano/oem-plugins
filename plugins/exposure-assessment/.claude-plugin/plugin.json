@@ -1,0 +1,6 @@
+{
+  "name": "exposure-assessment",
+  "version": "0.1.0",
+  "description": "Occupational exposure assessment: similar exposure groups, sampling strategy, comparison to limits you supply, exposure categories, biological monitoring planning.",
+  "author": { "name": "A-Napodano" }
+}

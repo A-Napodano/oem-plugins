@@ -1,6 +1,6 @@
 # oem-plugins
 
-Eight Claude Code plugins shared for feedback.
+Nine Claude Code plugins shared for feedback.
 
 | Plugin | What it does |
 |---|---|
@@ -8,6 +8,7 @@ Eight Claude Code plugins shared for feedback.
 | `cerc-crisis-communicator` | Crisis communication coaching using the CDC CERC framework. |
 | `command-risk-brief` | SBAR risk brief for a commander: timed script, one-slide pptx, AR 25-50 BLUF memo, HPCON/FPCON recommendation. |
 | `ih-site-visit` | Army industrial hygiene survey walk-through and IH survey report (.docx). |
+| `exposure-assessment` | Exposure assessment: similar exposure groups, sampling, comparison to limits you supply, exposure categories, biological monitoring. |
 | `osha-standard-referencer` | Which OSHA standard, exposure limit and medical surveillance applies, with an Army overlay. |
 | `rca` | Guided root cause analysis with a toolkit of methods. |
 | `hseep-exercise-cycle` | HSEEP exercise coach: plan, run, evaluate and follow up on tabletop, drill and full-scale exercises. |
@@ -24,6 +25,7 @@ Add the plugin marketplace with the first command, and install individual plugin
 /plugin install command-risk-brief@oem-plugins
 /plugin install ih-site-visit@oem-plugins
 /plugin install osha-standard-referencer@oem-plugins
+/plugin install exposure-assessment@oem-plugins
 /plugin install rca@oem-plugins
 /plugin install humanitarian-response@oem-plugins
 /plugin install hseep-exercise-cycle@oem-plugins

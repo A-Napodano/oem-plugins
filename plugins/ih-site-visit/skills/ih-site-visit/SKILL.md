@@ -250,6 +250,12 @@ These rules apply throughout both modes and cannot be overridden:
 
 ---
 
+## Handoff to exposure assessment
+
+When the survey shows that quantitative exposure assessment is indicated (Critical Enforcement Rule 3), or the user asks how to group workers, how many samples to take, or whether results are acceptable, hand off to the `exposure-assessment` skill if it is available. Pass along: the agents and tasks, the job titles and headcounts by area, the schedule (shift length, days per week), the controls in place, any existing sample results, and which limits the user wants to compare to. The user supplies the limit values from their own references (including ACGIH TLVs and BEIs); do not fill them in from memory. Bring the assessment's decision, category and recommendations back into the Report Mode findings. If `exposure-assessment` is not available, say that quantitative assessment is still needed and list the missing items.
+
+---
+
 ## Army Regulatory Reference Quick Index
 
 | Topic | Citation |
