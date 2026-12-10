@@ -24,7 +24,7 @@ Targeted additional questions:
 - Body work or painting (isocyanates, spray aerosols)?
 
 Key OELs to retrieve: CO (OSHA PEL 50 ppm, NIOSH REL 35 ppm TWA, 200 ppm ceiling), lead (OSHA PEL 50 µg/m³,
-AL 30 µg/m³), benzene (OSHA PEL 1 ppm, ACGIH TLV 0.5 ppm), n-hexane (NIOSH REL 50 ppm), toluene (OSHA PEL
+AL 30 µg/m³), benzene (OSHA PEL 1 ppm; ACGIH TLV from your reference), n-hexane (NIOSH REL 50 ppm), toluene (OSHA PEL
 200 ppm), noise (OSHA 90 dBA TWA / 85 dBA AL; Army 85 dBA TWA per DA Pam 40-501).
 
 ---
@@ -47,9 +47,9 @@ Targeted additional questions:
 - Centrifuge aerosol containment (sealed rotors, biosafety cabinet for infectious specimens)?
 - HVAC: directional airflow (negative pressure where appropriate)?
 
-Key OELs: Formaldehyde (OSHA PEL 0.75 ppm TWA, 2 ppm STEL, AL 0.5 ppm; ACGIH TLV-C 0.3 ppm — NOTE: ACGIH
-is more stringent, apply per DA Pam 40-503 para 1-8), glutaraldehyde (ACGIH TLV-C 0.05 ppm), xylene (OSHA PEL
-100 ppm, ACGIH TLV 100 ppm TWA).
+Key OELs: Formaldehyde (OSHA PEL 0.75 ppm TWA, 2 ppm STEL, AL 0.5 ppm; ACGIH TLV from your reference — if it is
+more stringent, apply per DA Pam 40-503 para 1-8), glutaraldehyde (ACGIH TLV from your reference), xylene
+(OSHA PEL 100 ppm; ACGIH TLV from your reference).
 Bloodborne pathogens: 29 CFR 1910.1030 — exposure control plan, hepatitis B vaccination, PPE.
 
 ---
@@ -70,9 +70,9 @@ Targeted additional questions:
 - Cleaning agents used (lead-specific decontaminants vs. standard cleaners)?
 - Downrange lead reclamation — any smelting or casting operations adjacent?
 
-Key OELs: Lead (OSHA PEL 50 µg/m³ TWA, AL 30 µg/m³; medical surveillance triggers at AL; ACGIH TLV-TWA
-0.05 mg/m³). CO (OSHA PEL 50 ppm TWA; NIOSH REL 35 ppm TWA; ACGIH TLV-TWA 25 ppm — ACGIH is most
-stringent, apply per DA mandate). Noise: OSHA AL 85 dBA, PEL 90 dBA; Army criterion 85 dBA TWA per
+Key OELs: Lead (OSHA PEL 50 µg/m³ TWA, AL 30 µg/m³; medical surveillance triggers at AL; ACGIH TLV from your
+reference). CO (OSHA PEL 50 ppm TWA; NIOSH REL 35 ppm TWA; ACGIH TLV from your reference — apply the most
+protective per DA mandate). Noise: OSHA AL 85 dBA, PEL 90 dBA; Army criterion 85 dBA TWA per
 DA Pam 40-501; impulse noise limit 140 dB peak per DA Pam 40-501.
 
 Medical surveillance trigger for lead: enrollment at or above AL (30 µg/m³); BLL monitoring per
@@ -99,9 +99,9 @@ Targeted additional questions:
 - Cross-contamination risks (allergen, pathogen, chemical)?
 - Pest control chemicals used in or adjacent to food prep areas?
 
-Key OELs/Standards: CO (ACGIH TLV 25 ppm TWA — most stringent, apply). CO₂ (OSHA PEL 5,000 ppm TWA,
-NIOSH REL 5,000 ppm, ACGIH TLV 5,000 ppm; IDLH 40,000 ppm). Chlorine (OSHA PEL 1 ppm ceiling, ACGIH
-TLV-C 0.5 ppm). Heat stress: TB MED 507/AFPAM 48-152(I) WBGT thresholds by workload.
+Key OELs/Standards: CO (OSHA PEL 50 ppm TWA; NIOSH REL 35 ppm TWA; ACGIH TLV from your reference — apply the most protective).
+CO₂ (OSHA PEL 5,000 ppm TWA, NIOSH REL 5,000 ppm; ACGIH TLV from your reference; IDLH 40,000 ppm). Chlorine
+(OSHA PEL 1 ppm ceiling; ACGIH TLV from your reference). Heat stress: TB MED 507/AFPAM 48-152(I) WBGT thresholds by workload.
 
 ---
 
@@ -110,10 +110,10 @@ TLV-C 0.5 ppm). Heat stress: TB MED 507/AFPAM 48-152(I) WBGT thresholds by workl
 ozone, nitrogen oxides, CO, UV radiation (arc eye), IR radiation (thermal burns), noise, ergonomic strain,
 fire/explosion risk.
 
-Key OELs: Manganese (ACGIH TLV-TWA 0.02 mg/m³ as inhalable — significantly more stringent than OSHA PEL
-of 5 mg/m³; DA mandate applies — flag discrepancy). Hexavalent chromium (OSHA PEL 5 µg/m³ TWA, AL 2.5
-µg/m³; ACGIH TLV-TWA 0.01 mg/m³). Nickel (ACGIH TLV-TWA 0.1 mg/m³, inhalable). Ozone (ACGIH TLV-C
-0.05 ppm for moderate workload). Note: these must be noted both OSHA and ACGIH with the more stringent flagged.
+Key OELs: Manganese (OSHA ceiling PEL 5 mg/m³; ACGIH TLV from your reference — often far lower than the OSHA
+limit; DA mandate applies — flag any discrepancy). Hexavalent chromium (OSHA PEL 5 µg/m³ TWA, AL 2.5 µg/m³;
+ACGIH TLV from your reference). Nickel and ozone (ACGIH TLVs from your reference; ozone depends on workload).
+Note: record both the OSHA and ACGIH values and flag the more stringent one.
 
 ---
 

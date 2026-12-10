@@ -172,7 +172,7 @@ List each hazard for which quantitative assessment is indicated but not yet comp
 |---|---|---|---|---|---|
 | Lead aerosol | [Area] | Personal air sampling (breathing zone) | NIOSH 7082 | High | 29 CFR 1910.1025 AL |
 | Noise (steady-state + impulse) | [Area] | Full-shift noise dosimetry + SLM | 29 CFR 1910.95, DA Pam 40-501 | High | Army 85 dBA AL |
-| CO (indoor vehicle ops) | [Area] | Direct-reading CO monitoring during worst-case ops | NIOSH 6604 | High | ACGIH TLV 25 ppm |
+| CO (indoor vehicle ops) | [Area] | Direct-reading CO monitoring during worst-case ops | NIOSH 6604 | High | ACGIH TLV [from your reference] |
 | Formaldehyde | [Area] | Personal air sampling | NIOSH 2016 | Moderate | 29 CFR 1910.1048 AL |
 | WBGT / Heat stress | [Area] | WBGT monitoring during summer operations | TB MED 507 | Moderate | TB MED 507 |
 | Ergonomic risk factors | [Area] | In-depth ergonomic evaluation | RULA/REBA or equivalent | Moderate | DA Pam 40-21 |
