@@ -1,6 +1,6 @@
 # oem-plugins
 
-Seven Claude Code plugins shared for feedback.
+Eight Claude Code plugins shared for feedback.
 
 | Plugin | What it does |
 |---|---|
@@ -10,6 +10,7 @@ Seven Claude Code plugins shared for feedback.
 | `ih-site-visit` | Army industrial hygiene survey walk-through and IH survey report (.docx). |
 | `osha-standard-referencer` | Which OSHA standard, exposure limit and medical surveillance applies, with an Army overlay. |
 | `rca` | Guided root cause analysis with a toolkit of methods. |
+| `hseep-exercise-cycle` | HSEEP exercise coach: plan, run, evaluate and follow up on tabletop, drill and full-scale exercises. |
 | `humanitarian-response` | Humanitarian assessment, planning and sitreps using Sphere, cluster and UNHCR frameworks. |
 
 ## Install
@@ -23,6 +24,7 @@ Seven Claude Code plugins shared for feedback.
 /plugin install osha-standard-referencer@oem-plugins
 /plugin install rca@oem-plugins
 /plugin install humanitarian-response@oem-plugins
+/plugin install hseep-exercise-cycle@oem-plugins
 ```
 
 Then `/reload-plugins`.

@@ -41,6 +41,11 @@
       "name": "humanitarian-response",
       "source": "./plugins/humanitarian-response",
       "description": "Humanitarian assessment, planning, coordination and reporting using Sphere standards, the cluster system and UNHCR protection frameworks, with sitrep and gap-analysis templates."
+    },
+    {
+      "name": "hseep-exercise-cycle",
+      "source": "./plugins/hseep-exercise-cycle",
+      "description": "Interactive coach for the HSEEP exercise cycle (design, conduct, evaluation, improvement planning) for tabletop, drill, functional and full-scale exercises, with MSEL, EEG and AAR/IP templates."
     }
   ]
 }

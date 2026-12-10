@@ -1,0 +1,8 @@
+{
+  "name": "hseep-exercise-cycle",
+  "version": "0.1.0",
+  "description": "Interactive coach for the HSEEP exercise cycle (design, conduct, evaluation, improvement planning) for tabletop, drill, functional and full-scale exercises, with MSEL, EEG and AAR/IP templates.",
+  "author": {
+    "name": "A-Napodano"
+  }
+}
