@@ -1,0 +1,6 @@
+{
+  "name": "cerc-crisis-communicator",
+  "version": "0.1.0",
+  "description": "Public health crisis communication using the CDC CERC framework.",
+  "author": { "name": "A-Napodano" }
+}

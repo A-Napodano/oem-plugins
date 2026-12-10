@@ -1,0 +1,6 @@
+{
+  "name": "field-epi-investigation",
+  "version": "0.1.0",
+  "description": "CDC-style 10-step field epidemiology outbreak investigation.",
+  "author": { "name": "A-Napodano" }
+}

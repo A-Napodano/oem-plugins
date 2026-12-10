@@ -1,0 +1,22 @@
+{
+  "name": "coresident-plugins",
+  "owner": { "name": "A-Napodano" },
+  "metadata": { "description": "Public health and command-briefing skills shared with co-residents for feedback." },
+  "plugins": [
+    {
+      "name": "field-epi-investigation",
+      "source": "./plugins/field-epi-investigation",
+      "description": "CDC-style 10-step field epidemiology outbreak investigation: case definitions, line lists, epi curves, attack rates, odds ratios, contact tracing."
+    },
+    {
+      "name": "cerc-crisis-communicator",
+      "source": "./plugins/cerc-crisis-communicator",
+      "description": "Guides spokespersons and SMEs through public health crisis communication using the CDC CERC framework."
+    },
+    {
+      "name": "command-risk-brief",
+      "source": "./plugins/command-risk-brief",
+      "description": "Builds an SBAR decision/risk brief for a commander as a spoken script, one-slide .pptx and/or AR 25-50 BLUF memo, with HPCON/FPCON recommendation."
+    }
+  ]
+}

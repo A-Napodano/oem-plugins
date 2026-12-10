@@ -1,0 +1,10 @@
+# Case-definition rule file for scripts/linelist_tools.py --mode classify
+# One row per condition. Rows with the same status and group are ALL required (AND); different groups are alternatives (OR).
+# status: confirmed | probable | suspect.  op: yes no eq ne in ge le blank notblank  (use | between values for "in")
+# Build this from the written definition in references/case-definitions/ and have a person check it against the full text.
+status,group,column,op,value
+confirmed,1,Clinical_Criteria,yes,
+confirmed,1,Lab_Confirmed,yes,
+probable,1,Clinical_Criteria,yes,
+probable,1,Epi_Link,yes,
+suspect,1,Clinical_Criteria,yes,

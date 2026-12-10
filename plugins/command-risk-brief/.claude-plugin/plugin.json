@@ -1,0 +1,6 @@
+{
+  "name": "command-risk-brief",
+  "version": "0.1.0",
+  "description": "SBAR risk/decision brief for commanders: script, slide, and AR 25-50 memo.",
+  "author": { "name": "A-Napodano" }
+}

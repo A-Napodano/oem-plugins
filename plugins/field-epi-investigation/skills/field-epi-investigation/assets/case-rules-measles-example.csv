@@ -1,0 +1,39 @@
+# Example only: CDC measles 2013 definition (references/case-definitions/measles.md), simplified. CHECK AGAINST THE FULL TEXT.
+# Columns expected in the line list:
+#   Rash_3d_or_more, Fever_38_3, Cough, Coryza, Conjunctivitis, Febrile_Rash_Illness  (yes/no)
+#   Lab_Isolation, Lab_PCR, Lab_IgG_Rise, Lab_IgM_Positive                          (yes/no)
+#   Recent_MMR_6_45d                                  (yes/no; lab results explained by MMR in the previous 6-45 days do not count)
+#   Epi_Link_To_Confirmed                              (yes/no; direct link to a laboratory-confirmed case)
+#   Lab_Contributory                                   (yes/no; a measles test was done and gave an informative result)
+# Not encoded: "in the absence of a more likely diagnosis", the IgM footnote about other confirmatory testing, and the
+# footnote that temperature and rash duration need not be met for a confirmed case (handled here by using Febrile_Rash_Illness).
+status,group,column,op,value
+confirmed,virus_isolation,Febrile_Rash_Illness,yes,
+confirmed,virus_isolation,Lab_Isolation,yes,
+confirmed,virus_isolation,Recent_MMR_6_45d,no,
+confirmed,pcr,Febrile_Rash_Illness,yes,
+confirmed,pcr,Lab_PCR,yes,
+confirmed,pcr,Recent_MMR_6_45d,no,
+confirmed,igg,Febrile_Rash_Illness,yes,
+confirmed,igg,Lab_IgG_Rise,yes,
+confirmed,igg,Recent_MMR_6_45d,no,
+confirmed,igm,Febrile_Rash_Illness,yes,
+confirmed,igm,Lab_IgM_Positive,yes,
+confirmed,igm,Recent_MMR_6_45d,no,
+confirmed,epi_link,Febrile_Rash_Illness,yes,
+confirmed,epi_link,Epi_Link_To_Confirmed,yes,
+probable,cough,Rash_3d_or_more,yes,
+probable,cough,Fever_38_3,yes,
+probable,cough,Cough,yes,
+probable,cough,Epi_Link_To_Confirmed,no,
+probable,cough,Lab_Contributory,no,
+probable,coryza,Rash_3d_or_more,yes,
+probable,coryza,Fever_38_3,yes,
+probable,coryza,Coryza,yes,
+probable,coryza,Epi_Link_To_Confirmed,no,
+probable,coryza,Lab_Contributory,no,
+probable,conjunctivitis,Rash_3d_or_more,yes,
+probable,conjunctivitis,Fever_38_3,yes,
+probable,conjunctivitis,Conjunctivitis,yes,
+probable,conjunctivitis,Epi_Link_To_Confirmed,no,
+probable,conjunctivitis,Lab_Contributory,no,
