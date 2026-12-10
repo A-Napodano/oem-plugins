@@ -15,6 +15,8 @@ Eight Claude Code plugins shared for feedback.
 
 ## Install
 
+Add the plugin marketplace with the first command, and install individual plugins/skills as you desire.
+
 ```
 /plugin marketplace add A-Napodano/oem-plugins
 /plugin install field-epi-investigation@oem-plugins
