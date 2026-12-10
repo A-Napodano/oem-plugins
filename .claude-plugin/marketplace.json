@@ -1,7 +1,11 @@
 {
   "name": "oem-plugins",
-  "owner": { "name": "A-Napodano" },
-  "metadata": { "description": "Public health and command-briefing skills shared with co-residents for feedback." },
+  "owner": {
+    "name": "A-Napodano"
+  },
+  "metadata": {
+    "description": "Public health and command-briefing skills shared with co-residents for feedback."
+  },
   "plugins": [
     {
       "name": "field-epi-investigation",
@@ -17,6 +21,26 @@
       "name": "command-risk-brief",
       "source": "./plugins/command-risk-brief",
       "description": "Builds an SBAR decision/risk brief for a commander as a spoken script, one-slide .pptx and/or AR 25-50 BLUF memo, with HPCON/FPCON recommendation."
+    },
+    {
+      "name": "ih-site-visit",
+      "source": "./plugins/ih-site-visit",
+      "description": "Army industrial hygiene workplace surveys: field data collection (Survey Mode) and a formatted IH survey report .docx (Report Mode) following DA Pam 40-503 and USAPHC conventions."
+    },
+    {
+      "name": "osha-standard-referencer",
+      "source": "./plugins/osha-standard-referencer",
+      "description": "Finds the OSHA standard, exposure limits (PEL/REL/TLV), medical surveillance and removal protections for a hazard or job task, with an Army overlay and a clinical translation."
+    },
+    {
+      "name": "rca",
+      "source": "./plugins/rca",
+      "description": "Structured root cause analysis: picks the right method (5 Whys, fishbone, FMEA, fault tree, bow-tie, barrier analysis and more) and guides you to root causes and corrective actions."
+    },
+    {
+      "name": "humanitarian-response",
+      "source": "./plugins/humanitarian-response",
+      "description": "Humanitarian assessment, planning, coordination and reporting using Sphere standards, the cluster system and UNHCR protection frameworks, with sitrep and gap-analysis templates."
     }
   ]
 }

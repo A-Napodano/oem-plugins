@@ -1,0 +1,8 @@
+{
+  "name": "humanitarian-response",
+  "version": "0.1.0",
+  "description": "Humanitarian assessment, planning, coordination and reporting using Sphere standards, the cluster system and UNHCR protection frameworks, with sitrep and gap-analysis templates.",
+  "author": {
+    "name": "A-Napodano"
+  }
+}

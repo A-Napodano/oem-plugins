@@ -1,0 +1,8 @@
+{
+  "name": "rca",
+  "version": "0.1.0",
+  "description": "Structured root cause analysis: picks the right method (5 Whys, fishbone, FMEA, fault tree, bow-tie, barrier analysis and more) and guides you to root causes and corrective actions.",
+  "author": {
+    "name": "A-Napodano"
+  }
+}

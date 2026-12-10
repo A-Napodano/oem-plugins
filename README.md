@@ -1,12 +1,16 @@
 # oem-plugins
 
-Three Claude Code plugins shared for feedback.
+Seven Claude Code plugins shared for feedback.
 
 | Plugin | What it does |
 |---|---|
 | `field-epi-investigation` | CDC-style 10-step outbreak investigation with scripts for line lists, epi curves, attack rates, ORs, contact tracing. |
 | `cerc-crisis-communicator` | Crisis communication coaching using the CDC CERC framework. |
 | `command-risk-brief` | SBAR risk brief for a commander: timed script, one-slide pptx, AR 25-50 BLUF memo, HPCON/FPCON recommendation. |
+| `ih-site-visit` | Army industrial hygiene survey walk-through and IH survey report (.docx). |
+| `osha-standard-referencer` | Which OSHA standard, exposure limit and medical surveillance applies, with an Army overlay. |
+| `rca` | Guided root cause analysis with a toolkit of methods. |
+| `humanitarian-response` | Humanitarian assessment, planning and sitreps using Sphere, cluster and UNHCR frameworks. |
 
 ## Install
 
@@ -15,6 +19,10 @@ Three Claude Code plugins shared for feedback.
 /plugin install field-epi-investigation@oem-plugins
 /plugin install cerc-crisis-communicator@oem-plugins
 /plugin install command-risk-brief@oem-plugins
+/plugin install ih-site-visit@oem-plugins
+/plugin install osha-standard-referencer@oem-plugins
+/plugin install rca@oem-plugins
+/plugin install humanitarian-response@oem-plugins
 ```
 
 Then `/reload-plugins`.

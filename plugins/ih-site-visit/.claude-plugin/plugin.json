@@ -1,0 +1,8 @@
+{
+  "name": "ih-site-visit",
+  "version": "0.1.0",
+  "description": "Army industrial hygiene workplace surveys: field data collection (Survey Mode) and a formatted IH survey report .docx (Report Mode) following DA Pam 40-503 and USAPHC conventions.",
+  "author": {
+    "name": "A-Napodano"
+  }
+}
