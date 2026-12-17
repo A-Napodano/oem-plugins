@@ -422,7 +422,8 @@ def fetch_notices(countries=None):
     for it in root.iter("item"):
         g = lambda t: (it.findtext(t) or "").strip()
         items.append({"title": g("title"), "url": g("link"), "date": g("pubDate"),
-                      "summary": html.unescape(re.sub(r"<[^>]+>", "", g("description")))})
+                      "summary": re.split(r"\s*Country List\s*:", html.unescape(
+                          re.sub(r"<[^>]+>", "", g("description"))))[0].strip()})
     if countries:
         keys = [fold(c) for c in countries]
         def hit(i):
@@ -496,6 +497,7 @@ def fetch_advisory(country):
     m = re.search(r"Level (\d)", title)
     summary = html.unescape(re.sub(r"<[^>]+>", " ", html.unescape(best.get("Summary", ""))))
     summary = re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", summary)).strip()
+    summary = re.sub(r" +([,.;:])", r"\1", summary)
     return {"source": "U.S. Department of State Travel Advisory", "url": best.get("Link"),
             "feed": src, "retrieved": stamp(), "country": country, "found": True,
             "title": title, "level": int(m.group(1)) if m else None,

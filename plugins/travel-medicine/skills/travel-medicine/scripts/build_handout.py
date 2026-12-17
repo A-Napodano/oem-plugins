@@ -78,23 +78,42 @@ def vaccine_rows(dests):
             r = rows[name]
             r["countries"].append(d["country"])
             low = rec.lower()
+            yf_status_text = ""
             if name.lower().startswith("routine"):
                 why = "Make sure all your routine shots (MMR, tetanus/Tdap, chickenpox, polio, flu, and others) are up to date before every trip."
             elif name.lower().startswith("yellow fever"):
-                b = bullets(rec)
-                entry = [x for x in b if "required" in x.lower() or "not required" in x.lower()]
-                why = (b[0] if b else first_sentence(rec))
+                b = [re.sub(r"(?<=[.)])[a-z0-9]$", "", x).rstrip(".") for x in bullets(rec)]
+                entry = [x for x in b if "required" in x.lower()]
+                recs = [x for x in b if x not in entry]
+                why = (recs[0] if recs else first_sentence(rec)).replace(" except as follows", "") + "."
+                yf_status_text = why
+                if len(recs) > 1:
+                    why += " " + "; ".join(recs[1:3]) + "."
                 if entry:
-                    why += " Entry rule: " + "; ".join(entry[:2])
+                    why += " **Entry rules:** " + "; ".join(entry[:2]) + "."
             else:
-                why = first_sentence(rec)
+                # Prefer the sentence that actually says something about the vaccine.
+                sents = re.split(r"(?<=[.!?])\s+", " ".join(
+                    ln.lstrip("- ").strip() for ln in rec.split("\n") if ln.strip()))
+                pick = next((x for x in sents if re.search(r"vaccin|recommend", x, re.I)), sents[0] if sents else "")
+                why = first_sentence(pick)
+                if name.lower().startswith("rabies"):
+                    why = first_sentence(rec) + " Whether you need shots before the trip depends on your activities and how quickly you could reach care after a bite."
             if why and why not in r["why"]:
                 r["why"].append(why)
-            st = "recommended" if re.search(r"\brecommended for\b|\brecommended\b", low) and \
-                "not recommended" not in low[:80] and "generally not recommended" not in low[:120] else "consider"
-            if name.lower().startswith("routine") or name.lower().startswith("measles"):
+            # Status comes from the sentence shown (for yellow fever, CDC's first bullet),
+            # so an exception clause does not flip the whole row.
+            low = (yf_status_text if name.lower().startswith("yellow fever") else why).lower()
+            if re.search(r"generally not recommended|is not recommended", low):
+                st = "notneeded"
+            elif re.search(r"recommended for (all|most|unvaccinated)", low):
                 st = "recommended"
-            r["status"] = "recommended" if "recommended" in (r["status"], st) else st
+            else:
+                st = "consider"
+            if name.lower().startswith(("routine", "measles")):
+                st = "recommended"
+            rank = {"recommended": 3, "consider": 2, "notneeded": 1, None: 0}
+            r["status"] = st if rank[st] > rank[r["status"]] else r["status"]
     out = []
     for n in order:
         r = rows[n]
