@@ -8,7 +8,9 @@ description: >
   classifying cases as confirmed/probable/suspect, case-control sample size and questionnaires,
   contact tracing (infectious periods, monitoring dates), GIS spot maps, CDC case definitions,
   reportable conditions (CDC, Maryland, military) and who to notify, resuming from a saved
-  state file, and status reports for collaborators or leadership.
+  state file, and status reports for collaborators or leadership. Pulls live CDC BEAM Dashboard
+  and NORS data for foodborne, waterborne and fungal outbreaks (Salmonella, STEC, Campylobacter,
+  Shigella, Vibrio serotype trends; past outbreak vehicles and settings).
 ---
 
 # Field Epidemiology: 10-Step Investigation Framework
@@ -38,7 +40,7 @@ Paths are relative to this skill's folder.
 - `references/reportable-conditions.md`: what must be reported and how fast: CDC national pointer, Maryland (COMAR 10.06.01.03C plus March 2026 additions), and the Armed Forces Reportable Medical Events list (military; which conditions are immediate, mapped to the case-definition files and contact tracing parameters).
 - `scripts/contact_tracing.py`: standard-library Python for infectious periods, monitoring end dates, PEP deadlines and overdue follow-up.
 - `scripts/epi_analysis.py`: standard-library Python, no installs. Do the arithmetic here rather than by hand.
-- `references/live-sources.md` and `scripts/fetch_surveillance.py`: where current surveillance data and alerts live (CDC, state, military, WHO), and a script that fetches public weekly counts (needs internet). Use when the user asks whether cases are above baseline or what is circulating now; read the file's notes on what the numbers mean first.
+- `references/live-sources.md` and `scripts/fetch_surveillance.py`: where current surveillance data and alerts live (CDC, state, military, WHO), and a script that fetches public weekly counts, CDC BEAM Dashboard enteric isolate data and NORS outbreak history (needs internet). Use when the user asks whether cases are above baseline or what is circulating now; read the file's notes on what the numbers mean first.
 - `references/field-kit-checklist.md`: Step 1 checklist tuned to civilian, military or joint response and to the suspected pathogen type.
 - `references/hypothesis-aids.md`: Step 7 aids (incubation and curve clues, hypothesis table, questions by pathway, choosing the analysis).
 - `references/reporting-checklist.md`: Step 10 civilian versus military versus joint reporting checklist, and hand-offs to audience-specific communication skills.
@@ -70,10 +72,35 @@ Paths are relative to this skill's folder.
 
 - **Case definitions (Steps 2 and 4).** Look the condition up in `references/case-definitions-index.md`. If a file is on record, read the whole file and quote its classification terms (Confirmed, Probable, Suspect). If not, give the user the CDC URL from the index section 2 rather than writing a definition from memory. NNDSS definitions are for reporting; the outbreak case definition in Step 4 is still built with time, place and person criteria. Each file carries its CDC review date and some are older versions: mention the year when it matters.
 - **Is it more than expected? (Step 3).** To compare against recent national or state counts, run `scripts/fetch_surveillance.py --mode nndss` (read `references/live-sources.md` first for what the numbers mean); the user's own jurisdiction counts are the proper baseline.
+- **Foodborne, waterborne or fungal agent (Steps 2, 3, 5, 7).** Pull CDC's live data without waiting to be asked once the suspected agent is enteric, foodborne, waterborne or fungal; see the next section.
 - **Reporting (Steps 1, 3, 10).** When a confirmed or suspected case of a reportable condition appears, check `references/reportable-conditions.md` and tell the user the time frame, then to confirm with their health department. Ask which jurisdiction applies (state, military installation, or both). For military cases use section 3 (the 16 immediate conditions are marked); the AFRME pages reviewed give no time frame for the other conditions, so say none is on file and don't recall one. AFRME case definitions are in `references/afrme-case-definitions.md` for the 16 immediate conditions plus influenza-associated hospitalization, mpox, norovirus and rabies PEP.
 
 Exact templates for every output are in `references/`. Use them as given; consistent shapes let
 the user compare across steps and reports.
+
+---
+
+## Foodborne, waterborne and fungal outbreaks: live CDC BEAM and NORS data
+
+When the suspected or confirmed agent is enteric, foodborne, waterborne or fungal (GI illness after a shared meal, a water exposure, a Salmonella or STEC result, Legionella, Cryptosporidium, Candida auris, coccidioidomycosis), offer to pull current CDC data and say what you will fetch. Read the "BEAM and NORS" section of `references/live-sources.md` first. Commands run from this skill's folder; they send only the pathogen, serotype and state, never case data.
+
+| Step | Question | Command |
+|---|---|---|
+| 2-3 | Is this pathogen running above its usual level nationally or in our HHS region? | `fetch_surveillance.py --mode beam --view trend --pathogen Salmonella [--area "Region 3"]` |
+| 3 | What is the state seeing, for this serotype, and are isolates already outbreak-associated? | `--mode beam --view state --pathogen STEC --area Maryland [--serotype O157]` |
+| 3, 7 | Is our serotype common or rare this month, and rising? | `--mode beam --view serotypes --pathogen Salmonella` |
+| 7 | Which foods carry this serotype, and is it increasing? | `--mode beam --view concern --pathogen Salmonella --serotype Newport` |
+| 7 | What vehicles, water exposures and settings caused this agent's past outbreaks? | `--mode nors --etiology Salmonella --serotype Enteritidis --primary-mode food` (also `--etiology Norovirus --setting "Long-term care"`, `--etiology Cryptosporidium --primary-mode water`) |
+| 2-3 | Fungal and other enteric conditions BEAM does not cover | `--mode nndss --condition "Candida auris" --area Maryland` (also coccidioidomycosis, cryptosporidiosis, cyclosporiasis, giardiasis, legionellosis, listeriosis, vibriosis, hepatitis A) |
+
+Rules for using the output:
+
+- BEAM covers Salmonella, STEC, Campylobacter, Shigella and Vibrio only; say so when the agent is something else and use `nndss` or `nors`.
+- Quote the dataset's update date and the retrieval time with any number, and never treat the newest (incomplete) month as a decrease.
+- These are a reference, not the baseline. The Step 3 determination still rests on the jurisdiction's own counts and `outbreak_detection.py`; BEAM tells you whether the wider picture agrees.
+- NORS history makes Step 7 hypotheses, not findings: list the vehicles it suggests in the hypothesis table and test them with the outbreak's own exposure data.
+- A rising serotype nationally, or outbreak-associated isolates in the state, is a reason to ask the state public health lab whether the cases' isolates match a PulseNet cluster (whole-genome sequencing). Cluster codes and multistate investigations are not in the public data; don't infer one from these numbers.
+- If the script reports a network error, say no live data was retrieved; give the dashboard address (https://www.cdc.gov/beam/dashboard/index.html) for the user to check and give no remembered numbers.
 
 ---
 
@@ -191,7 +218,7 @@ Use these instead of computing by hand, and read each script's header for option
 - **Step 3: is it more than expected?** `scripts/outbreak_detection.py`. Epidemiologists treat counts of a rare event in a fixed period as Poisson: the question is how probable a count this high is if the usual rate still applied. `--mode poisson` gives the exact one-sided probability, the observed/expected ratio with an exact interval, and warns when the baseline varies too much for Poisson (then it also gives a negative binomial probability); `--mode limits` is the historical-limits screen; `--mode ears` flags days or weeks in a series. State the caveats the output prints (artifacts, same period length, multiple looks), and say that the number supports the determination but does not make it.
 - **Step 4: classify and clean.** Build a rule file from the written case definition in `references/case-definitions/` (or the AFRME definition) using `assets/case-rules-template.csv`, have the user check it against the full text, then `scripts/linelist_tools.py --mode classify`. Run `--mode check` at these points: when a line list is first received, before building the epidemic curve (Step 5), before any analytic study (Step 8), and before any report (Step 10). Report the problems found, ask how to resolve them, and don't silently correct records.
 - **Step 5: curve and map.** `scripts/epi_analysis.py --mode epicurve --svg curve.svg --stack-col Classification [--mark DATE=label]` writes a chart the user can open in a browser; maps come from `scripts/geo_analysis.py --mode spotmap` (see GIS Integration).
-- **Step 7.** `references/hypothesis-aids.md`.
+- **Step 7.** `references/hypothesis-aids.md`; for enteric agents, `fetch_surveillance.py --mode nors` and `--mode beam --view concern` for historically linked vehicles.
 - **Step 8.** `scripts/study_design.py`: `--mode samplesize` and `--mode power` before committing to a study, `--mode match` for controls, `--mode questionnaire` for a draft instrument with the exposure window from the incubation period.
 - **Step 10.** `references/reporting-checklist.md`. Offer to hand off to `command-risk-brief` (military command audience) or `cerc-crisis-communicator` (public audience); both exist in some setups only, so if the named skill is not available, say so and use the checklist's fallback. For a status page to collaborators or leadership, `investigation_state.py export`.
 
@@ -241,7 +268,8 @@ First, look for `investigation_state.json` in the working folder (or ask whether
 |---|---|
 | "We might have an outbreak", a call or report, nothing else yet | Step 1 (`references/field-kit-checklist.md`), and ask who is authorized to investigate; run Steps 2 and 3 alongside |
 | A file of cases (any CSV or Excel export, however messy) | `linelist_tools.py --mode import`, then `--mode check`, then Step 4 (classify) and Step 5 (describe) |
-| Case counts and a normal number to compare ("is this more than usual?") | Step 3, `outbreak_detection.py`; fetch a reference baseline with `fetch_surveillance.py` if they have none |
+| Case counts and a normal number to compare ("is this more than usual?") | Step 3, `outbreak_detection.py`; fetch a reference baseline with `fetch_surveillance.py` if they have none (`--mode beam` for Salmonella, STEC, Campylobacter, Shigella, Vibrio) |
+| A foodborne, waterborne or fungal agent named or suspected | The BEAM and NORS section above, alongside whichever step they are on |
 | "Is this really X?", lab results, a diagnosis in doubt | Step 2 (`steps-1-5.md`) and the disease's case definition |
 | "What counts as a case?" | Step 4: `references/case-definitions/` or the AFRME definitions, then the rule file for classification |
 | An onset series, "make me a curve" or "map the cases" | Step 5: `epi_analysis.py --mode epicurve --svg`; `geo_analysis.py` for maps |

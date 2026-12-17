@@ -9,11 +9,13 @@ Walks an outbreak investigation through the 10-step sequence from the CDC Field 
 - "Here is my line list (CSV). Clean it, classify cases, and draw an epi curve."
 - "Is 9 cases of legionellosis this month more than expected given the last 5 years?"
 - "Who do I have to notify for a confirmed measles case in Maryland, and how fast?"
+- "Three soldiers have Salmonella Enteritidis after a dining facility meal. Is Enteritidis up nationally or in Maryland, and what foods usually cause these outbreaks?"
 - "Draft a preliminary report for leadership."
 
 ## What's inside
 - Step-by-step guidance, output templates, and a case-control and cohort study aid.
 - Python scripts for attack rates, odds ratios, Poisson outbreak detection, line-list cleaning, contact tracing dates and GIS spot maps.
+- Live CDC data: NNDSS weekly counts, FluView and other respiratory signals, and for foodborne, waterborne and fungal outbreaks the BEAM Dashboard (Salmonella, STEC, Campylobacter, Shigella and Vibrio isolates and serotypes against the two-year average) and NORS outbreak history (past vehicles, water exposures and settings).
 - References: CDC case definitions (the index dates each edition), Armed Forces Reportable Medical Events definitions, the Communicable Disease Toolkit sheets, and civilian and military reportable-condition lists.
 
 ## Requirements
