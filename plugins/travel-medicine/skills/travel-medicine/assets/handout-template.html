@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Health Plan</title>
+<style>
+:root{
+  --ink:#1c2430; --muted:#5b6676; --line:#d9dee6; --bg:#f5f7fa; --card:#fff;
+  --accent:#0b5c7a; --accent-soft:#e3f1f6; --warn:#9a4a00; --warn-soft:#fff3e0;
+  --danger:#a1182b; --danger-soft:#fdecee; --ok:#2e6b30; --ok-soft:#e8f4e8;
+  --base:16px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--base)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- toolbar (screen only) ---------- */
+.toolbar{position:sticky;top:0;z-index:10;background:#11303d;color:#fff;padding:8px 16px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem}
+.toolbar .title{font-weight:600;margin-right:auto}
+.toolbar button,.toolbar select{font:inherit;border:1px solid #4a6b78;background:#1d4757;color:#fff;
+  border-radius:6px;padding:5px 10px;cursor:pointer}
+.toolbar button[aria-pressed="true"]{background:#f2b632;color:#11303d;border-color:#f2b632}
+.toolbar button:focus-visible,.toolbar select:focus-visible{outline:2px solid #f2b632;outline-offset:2px}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:12px 16px}
+.panel.open{display:block}
+.panel h3{margin:.2rem 0 .6rem;font-size:1rem}
+.panel label{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:.92rem}
+.panel .row{display:flex;gap:8px;align-items:center}
+.panel .row button{font-size:.8rem;padding:1px 7px;border:1px solid var(--line);background:#f6f8fb;border-radius:4px;cursor:pointer}
+.editing-banner{display:none;background:var(--warn-soft);color:var(--warn);border:1px solid #f0c48a;
+  border-radius:8px;padding:8px 12px;margin:12px 0;font-size:.9rem}
+body.editing .editing-banner{display:block}
+body.editing [data-edit]{outline:1px dashed #c9a24a;outline-offset:2px;border-radius:3px}
+body.editing [data-edit]:focus{outline:2px solid #f2b632;background:#fffdf3}
+
+/* ---------- document ---------- */
+header.doc{background:var(--card);border-bottom:4px solid var(--accent);padding:22px 0 16px;margin-bottom:8px}
+header.doc .wrap{padding-bottom:0}
+.clinic{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:1.9rem;margin:.2rem 0 .3rem;line-height:1.2}
+.subtitle{color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0 0}
+.fact{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.fact b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.fact span{font-size:.95rem}
+
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:6px 20px 14px;break-inside:auto}
+section.sec.excluded{display:none}
+section.sec>h2{font-size:1.25rem;margin:.6rem 0 .4rem;display:flex;gap:10px;align-items:center}
+section.sec>h2 .ico{width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent-soft);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
+.sec p{margin:.4rem 0}
+.sec ul{margin:.3rem 0 .5rem;padding-left:1.3rem}
+.sec li{margin:.15rem 0}
+.callout{border-left:5px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin:.6rem 0}
+.callout.warn{border-color:#e08a1e;background:var(--warn-soft)}
+.callout.danger{border-color:var(--danger);background:var(--danger-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout b.lead{display:block}
+table.t{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.93rem}
+table.t th{text-align:left;background:#eef2f6;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pill.given{background:var(--ok-soft);color:var(--ok)}
+.pill.recommended{background:var(--warn-soft);color:var(--warn)}
+.pill.consider{background:#eef0ff;color:#3a3f9a}
+.pill.uptodate{background:#eef2f6;color:#425066}
+.pill.declined{background:var(--danger-soft);color:var(--danger)}
+.pill.notneeded{background:#f2f2f2;color:#777}
+select.status{font:inherit;font-size:.8rem;border-radius:6px;border:1px solid var(--line);padding:2px 4px}
+.checklist{list-style:none;padding-left:0 !important}
+.checklist li{display:flex;gap:8px;align-items:flex-start}
+.checklist input{margin-top:.3rem;width:1.05rem;height:1.05rem;flex:none}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:.6rem 0}
+.cal div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.cal b{display:block;font-size:.72rem;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+.cal .d{font-size:1.1rem;font-weight:600}
+.calc-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:.4rem 0;font-size:.88rem}
+.calc-controls label{display:flex;flex-direction:column;gap:2px}
+.calc-controls input,.calc-controls select{font:inherit;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.src{font-size:.8rem;color:var(--muted)}
+.src li{margin:.1rem 0}
+footer.doc{font-size:.78rem;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.noprint{}
+@media (max-width:600px){h1{font-size:1.5rem} section.sec{padding:4px 12px 10px}}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:letter;margin:.55in .55in .6in}
+  :root{--base:11pt}
+  body{background:#fff}
+  .toolbar,.panel,.editing-banner,.noprint,.calc-controls{display:none !important}
+  header.doc{border-bottom-width:3px;padding-top:0}
+  .wrap{max-width:none;padding:0}
+  section.sec{border:none;border-top:1px solid var(--line);border-radius:0;padding:4px 0 6px;margin:8px 0}
+  section.sec>h2{break-after:avoid}
+  table.t,.callout,.cal{break-inside:avoid}
+  select.status{display:none}
+  .pill{border:1px solid currentColor}
+  a{color:var(--ink);text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.75em;color:var(--muted);word-break:break-all}
+  body.editing [data-edit]{outline:none}
+  .checklist input{-webkit-appearance:none;appearance:none;border:1.5px solid #555;border-radius:3px}
+  .checklist input:checked{background:#555}
+}
+</style>
+</head>
+<body>
+<div class="toolbar" role="toolbar" aria-label="Handout tools">
+  <span class="title">Travel Health Plan: clinician tools</span>
+  <button type="button" id="btnEdit" aria-pressed="false" title="Click any outlined text to change it">Edit text</button>
+  <button type="button" id="btnSections" aria-expanded="false">Sections</button>
+  <select id="selSize" aria-label="Text size"><option value="15px">Text: small</option><option value="16px" selected>Text: normal</option><option value="18px">Text: large</option><option value="20px">Text: extra large</option></select>
+  <button type="button" id="btnPrint">Print / save PDF</button>
+  <button type="button" id="btnSave" title="Download this handout with your edits as a new HTML file">Download copy</button>
+  <button type="button" id="btnReset" title="Undo all edits and section choices made in this browser">Reset</button>
+</div>
+
+<div class="wrap">
+  <div class="panel" id="panelSections" aria-label="Choose and order sections">
+    <h3>Sections in this handout</h3>
+    <div id="sectionList"></div>
+    <p class="src">Unchecked sections are hidden on screen and in print. Use the arrows to reorder.</p>
+  </div>
+  <div class="editing-banner">Edit mode is on. Click outlined text to change it. Turn edit mode off before printing. Use <b>Download copy</b> to keep your changes as a file.</div>
+</div>
+
+<header class="doc">
+  <div class="wrap">
+    <div class="clinic" data-edit data-key="clinic.name" id="clinicName"></div>
+    <h1 data-edit data-key="title" id="docTitle"></h1>
+    <p class="subtitle" data-edit data-key="subtitle" id="docSubtitle"></p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<main class="wrap" id="sections"></main>
+
+<div class="wrap">
+  <footer class="doc" id="footer"></footer>
+</div>
+
+<!-- Handout content. build_handout.py replaces the JSON below. -->
+<script type="application/json" id="handout-data">/*HANDOUT_DATA*/{"title":"Travel Health Plan","sections":[]}</script>
+
+<script>
+(function(){
+"use strict";
+const DATA = JSON.parse(document.getElementById("handout-data").textContent.replace("/*HANDOUT_DATA*/",""));
+const STORE = "travel-handout:" + (DATA.id || location.pathname);
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e) { state = {}; }
+state.text = state.text || {}; state.checks = state.checks || {}; state.status = state.status || {};
+state.include = state.include || {}; state.order = state.order || null; state.calc = state.calc || {};
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} }
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Inline markup allowed in content strings: **bold**, [label](https://url)
+function inline(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function editable(key, html, tag, cls){
+  tag = tag || "span";
+  const v = (key in state.text) ? state.text[key] : html;
+  return `<${tag} data-edit data-key="${esc(key)}"${cls?` class="${cls}"`:""}>${v}</${tag}>`;
+}
+
+const STATUS = [["recommended","Recommended"],["given","Given today"],["consider","Consider / discuss"],
+  ["uptodate","Already up to date"],["notneeded","Not needed for this trip"],["declined","Declined"]];
+
+// ---------------- block renderers ----------------
+function renderBlock(b, key){
+  switch(b.type){
+    case "p": return editable(key, inline(b.text), "p");
+    case "list": return "<ul>" + b.items.map((t,i)=>editable(key+"."+i, inline(t), "li")).join("") + "</ul>";
+    case "callout": return `<div class="callout ${esc(b.tone||"")}">` +
+        (b.title ? editable(key+".t", inline(b.title), "b", "lead") : "") + editable(key, inline(b.text), "span") + "</div>";
+    case "checklist": return '<ul class="checklist">' + b.items.map((t,i)=>{
+        const k = key+"."+i, c = state.checks[k] ? " checked" : "";
+        return `<li><input type="checkbox" data-check="${esc(k)}" aria-label="${esc(t.replace(/\*\*/g,""))}"${c}>${editable(k, inline(t), "span")}</li>`;
+      }).join("") + "</ul>";
+    case "table": return '<table class="t"><thead><tr>' + b.columns.map(c=>`<th>${esc(c)}</th>`).join("") +
+        "</tr></thead><tbody>" + b.rows.map((r,i)=>"<tr>" + r.map((c,j)=>editable(`${key}.${i}.${j}`, inline(c), "td")).join("") + "</tr>").join("") + "</tbody></table>";
+    case "vaccines": return renderVaccines(b, key);
+    case "malaria_calc": return renderCalc(b, key);
+    case "sources": return '<ul class="src">' + b.items.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`:esc(s.label)}${s.retrieved?` (checked ${esc(s.retrieved)})`:""}</li>`).join("") + "</ul>";
+    default: return "";
+  }
+}
+
+function renderVaccines(b, key){
+  let h = '<table class="t"><thead><tr><th>Vaccine or medicine</th><th>Why it matters for this trip</th><th>Plan</th></tr></thead><tbody>';
+  b.rows.forEach((r,i)=>{
+    const k = key+"."+i, st = state.status[k] || r.status || "recommended";
+    const label = (STATUS.find(s=>s[0]===st)||STATUS[0])[1];
+    h += `<tr data-vrow="${esc(k)}"><td>${editable(k+".n", "<b>"+inline(r.name)+"</b>", "span")}</td><td>${editable(k+".w", inline(r.why||""), "span")}</td>` +
+      `<td><span class="pill ${st}">${label}</span><br><select class="status noprint" data-status="${esc(k)}" aria-label="Plan for ${esc(r.name)}">` +
+      STATUS.map(s=>`<option value="${s[0]}"${s[0]===st?" selected":""}>${s[1]}</option>`).join("") + "</select>" +
+      (r.note !== undefined ? "<br>"+editable(k+".x", inline(r.note||""), "span", "src") : "") + "</td></tr>";
+  });
+  return h + "</tbody></table>";
+}
+
+// Malaria schedule: timing only. The dose comes from the prescription label.
+// startDays = latest start (days before arrival); after = days to continue after leaving.
+const DRUGS = {
+  "atovaquone-proguanil": {name:"Atovaquone-proguanil (Malarone)", freq:"once a day", startDays:1, startTxt:"1 to 2 days before you arrive", after:7, afterTxt:"every day while there and for 7 days after you leave"},
+  "doxycycline": {name:"Doxycycline", freq:"once a day", startDays:1, startTxt:"1 to 2 days before you arrive", after:28, afterTxt:"every day while there and for 4 weeks after you leave"},
+  "mefloquine": {name:"Mefloquine", freq:"once a week, same day each week", startDays:14, startTxt:"at least 2 weeks before you arrive", after:28, afterTxt:"weekly while there and for 4 weeks after you leave"},
+  "chloroquine": {name:"Chloroquine", freq:"once a week, same day each week", startDays:7, startTxt:"1 to 2 weeks before you arrive", after:28, afterTxt:"weekly while there and for 4 weeks after you leave"},
+  "primaquine": {name:"Primaquine", freq:"once a day", startDays:1, startTxt:"1 to 2 days before you arrive", after:7, afterTxt:"every day while there and for 7 days after you leave"},
+  "tafenoquine": {name:"Tafenoquine (Arakoda)", freq:"once a day for 3 days, then once a week", startDays:3, startTxt:"a daily loading dose on each of the 3 days before you leave", after:7, afterTxt:"weekly while there, then one last dose 7 days after your last weekly dose (in the week after you leave)"}
+};
+function fmt(d){ return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"}); }
+function addDays(iso, n){ const d = new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return d; }
+function renderCalc(b, key){
+  const s = state.calc[key] || {};
+  const drug = s.drug || b.drug || "";
+  const arrive = s.arrive || b.arrive || "", leave = s.leave || b.leave || "";
+  let h = `<div class="calc-controls" data-calc="${esc(key)}">
+    <label>Medicine<select data-f="drug"><option value="">Choose…</option>${Object.entries(DRUGS).map(([k,v])=>`<option value="${k}"${k===drug?" selected":""}>${esc(v.name)}</option>`).join("")}</select></label>
+    <label>Arrive in malaria area<input type="date" data-f="arrive" value="${esc(arrive)}"></label>
+    <label>Leave malaria area<input type="date" data-f="leave" value="${esc(leave)}"></label></div>`;
+  const D = DRUGS[drug];
+  if (!D){ return h + '<p class="src noprint">Choose the prescribed medicine and the dates to show the schedule.</p>'; }
+  h += `<p><b>${esc(D.name)}</b>: take it ${esc(D.freq)}. Start ${esc(D.startTxt)}, then keep taking it ${esc(D.afterTxt)}.</p>`;
+  if (arrive && leave){
+    const start = addDays(arrive, -D.startDays), stop = addDays(leave, D.after);
+    h += `<div class="cal"><div><b>Start no later than</b><span class="d">${fmt(start)}</span></div>
+      <div><b>In the malaria area</b><span class="d">${fmt(addDays(arrive,0))} to ${fmt(addDays(leave,0))}</span></div>
+      <div><b>Last dose about</b><span class="d">${fmt(stop)}</span></div></div>`;
+    if (drug==="tafenoquine") h += '<p class="src">Tafenoquine: confirm the exact dates with your prescriber. The final dose is 7 days after your last weekly dose.</p>';
+  }
+  h += editable(key+".dose", "Dose: <b>as written on your prescription label</b>.", "p");
+  return h;
+}
+
+// ---------------- page ----------------
+function sectionOrder(){
+  const ids = DATA.sections.map(s=>s.id);
+  if (state.order && state.order.length) {
+    const o = state.order.filter(id=>ids.includes(id));
+    ids.forEach(id=>{ if(!o.includes(id)) o.push(id); });
+    return o;
+  }
+  return ids;
+}
+function included(s){ return (s.id in state.include) ? state.include[s.id] : s.include !== false; }
+
+function render(){
+  const setTxt = (id, key, val) => { const el = document.getElementById(id); el.innerHTML = (key in state.text) ? state.text[key] : inline(val||""); };
+  setTxt("clinicName","clinic.name", DATA.clinic && DATA.clinic.name || "Travel Medicine Clinic");
+  setTxt("docTitle","title", DATA.title || "Your Travel Health Plan");
+  setTxt("docSubtitle","subtitle", DATA.subtitle || "");
+  document.title = (DATA.title || "Travel Health Plan");
+  document.getElementById("facts").innerHTML = (DATA.facts||[]).map((f,i)=>
+    `<div class="fact"><b>${esc(f.label)}</b>${editable("fact."+i, inline(f.value), "span")}</div>`).join("");
+
+  const byId = Object.fromEntries(DATA.sections.map(s=>[s.id,s]));
+  document.getElementById("sections").innerHTML = sectionOrder().map(id=>{
+    const s = byId[id];
+    return `<section class="sec${included(s)?"":" excluded"}" id="sec-${esc(s.id)}" aria-labelledby="h-${esc(s.id)}">
+      <h2 id="h-${esc(s.id)}"><span class="ico" aria-hidden="true">${esc(s.icon||"•")}</span>${editable("h."+s.id, esc(s.title), "span")}</h2>
+      ${(s.blocks||[]).map((b,i)=>renderBlock(b, s.id+"."+i)).join("")}</section>`;
+  }).join("");
+
+  document.getElementById("sectionList").innerHTML = sectionOrder().map(id=>{
+    const s = byId[id];
+    return `<div class="row"><label><input type="checkbox" data-inc="${esc(id)}"${included(s)?" checked":""}> ${esc(s.title)}</label>
+      <button type="button" data-mv="${esc(id)}" data-d="-1" aria-label="Move ${esc(s.title)} up">↑</button>
+      <button type="button" data-mv="${esc(id)}" data-d="1" aria-label="Move ${esc(s.title)} down">↓</button></div>`;
+  }).join("");
+
+  const f = DATA.footer || {};
+  document.getElementById("footer").innerHTML =
+    editable("footer.contact", inline(f.contact || ""), "p") +
+    `<p>${inline(f.disclaimer || "This plan was prepared for your trip by your clinician. It does not replace medical advice. Travel health risks change: check the links before you go.")}</p>` +
+    `<p>Prepared ${esc(DATA.generated || "")}${DATA.prepared_by ? " by " + esc(DATA.prepared_by) : ""}.</p>`;
+  applyEditMode();
+}
+
+function applyEditMode(){
+  const on = document.body.classList.contains("editing");
+  document.querySelectorAll("[data-edit]").forEach(el=>{ el.contentEditable = on ? "true" : "false"; });
+}
+
+// ---------------- events ----------------
+document.addEventListener("input", e=>{
+  const el = e.target.closest && e.target.closest("[data-edit]");
+  if (el && el.dataset.key){ state.text[el.dataset.key] = el.innerHTML; save(); }
+});
+document.addEventListener("change", e=>{
+  const t = e.target;
+  if (t.dataset.check){ state.checks[t.dataset.check] = t.checked; save(); }
+  else if (t.dataset.status){ state.status[t.dataset.status] = t.value; save(); render(); }
+  else if (t.dataset.inc){ state.include[t.dataset.inc] = t.checked; save(); render(); document.getElementById("panelSections").classList.add("open"); }
+  else if (t.closest("[data-calc]")){
+    const box = t.closest("[data-calc]"), k = box.dataset.calc;
+    state.calc[k] = state.calc[k] || {}; state.calc[k][t.dataset.f] = t.value; save(); render();
+  }
+});
+document.addEventListener("click", e=>{
+  const mv = e.target.closest && e.target.closest("[data-mv]");
+  if (mv){
+    const o = sectionOrder(), i = o.indexOf(mv.dataset.mv), j = i + Number(mv.dataset.d);
+    if (j>=0 && j<o.length){ [o[i],o[j]] = [o[j],o[i]]; state.order = o; save(); render(); }
+  }
+});
+document.getElementById("btnEdit").onclick = function(){
+  const on = !document.body.classList.contains("editing");
+  document.body.classList.toggle("editing", on); this.setAttribute("aria-pressed", on); applyEditMode();
+};
+document.getElementById("btnSections").onclick = function(){
+  const p = document.getElementById("panelSections"); p.classList.toggle("open");
+  this.setAttribute("aria-expanded", p.classList.contains("open"));
+};
+const sel = document.getElementById("selSize");
+sel.onchange = ()=>{ document.documentElement.style.setProperty("--base", sel.value); state.size = sel.value; save(); };
+if (state.size){ sel.value = state.size; document.documentElement.style.setProperty("--base", state.size); }
+document.getElementById("btnPrint").onclick = ()=>{
+  document.body.classList.remove("editing"); document.getElementById("btnEdit").setAttribute("aria-pressed","false");
+  applyEditMode(); window.print();
+};
+document.getElementById("btnReset").onclick = ()=>{
+  if (!window.confirm("Undo all edits, checkmarks and section choices for this handout in this browser?")) return;
+  state = {text:{},checks:{},status:{},include:{},order:null,calc:{}}; save(); render();
+};
+// Download: the same file with the current edits baked into the data block.
+document.getElementById("btnSave").onclick = ()=>{
+  const copy = JSON.parse(JSON.stringify(DATA));
+  copy.saved_state = state;
+  copy.id = (DATA.id || "handout") + "-" + Date.now().toString(36);
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+    /(<script type="application\/json" id="handout-data">)[\s\S]*?(<\/script>)/,
+    (m, a, b) => a + JSON.stringify(copy).replace(/</g, "\\u003c") + b);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], {type:"text/html"}));
+  a.download = (DATA.filename || "travel-health-plan") + ".html";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+// A downloaded copy carries its edits; use them unless this browser already has newer ones.
+if (DATA.saved_state && !localStorage.getItem(STORE)){ state = Object.assign(state, DATA.saved_state); }
+render();
+})();
+</script>
+</body>
+</html>

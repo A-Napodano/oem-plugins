@@ -305,15 +305,20 @@ def parse_cdc_destination(page, url):
             "level": LEVEL_NAMES.get(m.group(1), m.group(1)), "title": label,
             "date": date, "summary": summary, "url": CDC_BASE + m.group(0)})
 
-    # Alert banner: the first callout before the notices, if any.
-    h3 = [h for h in root.find_all(tag="h3")]
-    for h in h3:
-        if h.text() == name:
-            sib = h.parent
-            t = sib.text() if sib else ""
-            if t and t != name and len(t) < 2000 and "On This Page" not in t:
-                out["alert_banner"] = t.replace(name, "", 1).strip()
-            break
+    # Alert banner: content between the destination's <h3> and "On This Page".
+    for h in root.find_all(tag="h3"):
+        if h.text() != name or h.parent is None:
+            continue
+        sibs = [c for c in h.parent.children if isinstance(c, Node)]
+        parts = []
+        for sib in sibs[sibs.index(h) + 1:]:
+            t = sib.text()
+            if "On This Page" in t or sib.tag in ("h2", "h3") or sib.find(tag="table"):
+                break
+            if t:
+                parts.append(t)
+        out["alert_banner"] = "\n".join(parts)[:2000]
+        break
 
     vm = root.find(tag="table", id="dest-vm-a")
     if vm is None:
@@ -342,10 +347,12 @@ def parse_cdc_destination(page, url):
         group = ""
         for tr in od.find_all(tag="tr"):
             cells = [c for c in tr.children if isinstance(c, Node) and c.tag in ("td", "th")]
-            if not cells or cells[0].tag == "th":
+            if not cells or (tr.parent is not None and tr.parent.tag == "thead"):
                 continue
             if len(cells) == 1:
                 group = cells[0].text()
+                continue
+            if all(c.tag == "th" for c in cells):
                 continue
             out["other_diseases"].append({
                 "group": group, "disease": cells[0].text(),
@@ -354,9 +361,9 @@ def parse_cdc_destination(page, url):
                 "clinical_guidance": cells[3].links() if len(cells) > 3 else []})
 
     for a in root.find_all(tag="a"):
-        if "packing-list" in (a.attrs.get("href") or ""):
-            out["packing_list_url"] = CDC_BASE + a.attrs["href"].split("?")[0] \
-                if a.attrs["href"].startswith("/") else a.attrs["href"]
+        href = (a.attrs.get("href") or "").split("?")[0]
+        if "/packing-list" in href:
+            out["packing_list_url"] = CDC_BASE + href if href.startswith("/") else href
             break
     if not out["vaccines_and_medicines"]:
         out["warnings"].append("No vaccine rows parsed. Check the URL and slug.")
@@ -374,9 +381,14 @@ def parse_malaria(text):
         chunk = text[pos + len(lab):end].strip()
         chunk = re.sub(r"^\d\s*", "", chunk)  # footnote markers like "Drug resistance1"
         key = lab.lower().replace(" ", "_")
-        res[key] = re.split(r"\n(?:Updated|See footnotes)", chunk)[0].strip()
+        chunk = re.split(r"\n(?:Updated|See footnotes)", chunk)[0].strip()
+        items = [re.sub(r"^- ", "", ln).strip() for ln in chunk.split("\n") if ln.strip()]
+        # Drop CDC footnote markers glued to words ("tafenoquine2", "only)4").
+        res[key] = [re.sub(r"(?<=[a-z\)])\d\b", "", i) for i in items]
     m = re.search(r"Updated ([A-Z][a-z]+ \d{1,2}, \d{4})", text)
     res["cdc_updated"] = m.group(1) if m else ""
+    res["note"] = ("Footnote markers were removed; read CDC's footnotes (linked on the page) "
+                   "for drug-specific cautions such as tafenoquine and G6PD testing.")
     return res
 
 
@@ -517,7 +529,9 @@ def to_md(bundle):
                 for k in ("transmission_areas", "drug_resistance", "species",
                           "recommended_chemoprophylaxis"):
                     if m.get(k):
-                        L.append(f"- {k.replace('_',' ').capitalize()}: " + m[k].replace("\n", "; "))
+                        L.append(f"- {k.replace('_',' ').capitalize()}: " + "; ".join(m[k]))
+            if cdc.get("packing_list_url"):
+                L.append(f"\n**Packing list:** <{cdc['packing_list_url']}>")
             if cdc["other_diseases"]:
                 L.append("\n**Other diseases (no vaccine)**: " +
                          ", ".join(d["disease"] for d in cdc["other_diseases"]))
