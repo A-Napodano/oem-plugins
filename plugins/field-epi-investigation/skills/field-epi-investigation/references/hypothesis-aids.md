@@ -20,9 +20,9 @@ Keep refuted ideas in the table with the reason; record them in the state file t
 
 Use the modules in `scripts/study_design.py --mode questionnaire` (food, water, contact, event, travel, animal, healthcare). Prompts beyond the questionnaire:
 
-- **Common-source food or drink:** what did the cases share that fewer controls shared? Ask for the full food history across the whole window, not only the most suspect meal; ask about shared sources (vendor, kitchen, delivery, water, ice).
+- **Common-source food or drink:** before interviews, list what has carried this agent before: `fetch_surveillance.py --mode nors --etiology <agent> [--serotype <serotype>] --primary-mode food` (past outbreak vehicles and settings) and, for Salmonella and other BEAM serotypes, `--mode beam --view concern --serotype <serotype>` (foods by burden and trajectory). Put them in the hypothesis table as leads. Then: what did the cases share that fewer controls shared? Ask for the full food history across the whole window, not only the most suspect meal; ask about shared sources (vendor, kitchen, delivery, water, ice).
 - **Person-to-person:** who were the first cases' close contacts, and are later cases among them? Are cases clustered by room, unit, shift, or household? (Use `contact_tracing.py --mode sites` and the spatial tools.)
-- **Environmental or water:** a shared place, system, or event; changes just before the first cases (construction, plumbing, a boil-water notice, a new product).
+- **Environmental or water:** `fetch_surveillance.py --mode nors --etiology <agent> --primary-mode water` shows the water exposures and types (pools, splash pads, private wells, cooling towers) behind past outbreaks. A shared place, system, or event; changes just before the first cases (construction, plumbing, a boil-water notice, a new product).
 - **Healthcare-associated:** a shared procedure, device, ward, or staff member.
 - **Animal or vector:** exposure sites, season, bites, and animal illness nearby.
 

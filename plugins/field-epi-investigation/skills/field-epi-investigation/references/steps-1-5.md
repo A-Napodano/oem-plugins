@@ -106,7 +106,7 @@ Decision: [PROCEED TO STEP 3 / HOLD — reason]
 2. **Account for limitations**: incomplete reporting, changing case definitions, seasonal variation, population size changes
 3. **Calculate rates when possible**: cases per 1,000 or 100,000 population for both current and comparison periods
 
-> To test whether the count is higher than expected (Poisson test, historical limits, early-warning alerts), run `scripts/outbreak_detection.py`; for current national or state counts as a rough reference, `scripts/fetch_surveillance.py`. Read the output's caveats before stating a conclusion.
+> To test whether the count is higher than expected (Poisson test, historical limits, early-warning alerts), run `scripts/outbreak_detection.py`; for current national or state counts as a rough reference, `scripts/fetch_surveillance.py` (`--mode beam` gives monthly isolate counts against the past-two-year average for Salmonella, STEC, Campylobacter, Shigella and Vibrio). Read the output's caveats before stating a conclusion.
 
 ### Baseline Comparison Table Template
 ```

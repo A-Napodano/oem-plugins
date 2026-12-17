@@ -362,7 +362,7 @@ def run_beam_state(a, pathogen):
     if a.serotype:
         where += f" AND upper(serotype_species) = {sq(a.serotype.strip().upper())}"
     rows = soda(BEAM_REPORT, {"$select": "year, month, sum(number_of_isolates) as n, sum(outbreak_associated_isolates) as ob, "
-                                         "sum(new_outbreaks) as no, sum(number_of_sequenced_isolates_analyzed_by_narms) as narms",
+                                         "sum(new_outbreaks) as no",
                               "$where": where, "$group": "year, month", "$order": "year DESC, month DESC", "$limit": a.months})
     label = f"{pathogen}{' ' + a.serotype if a.serotype else ''}, {CODE_TO_STATE.get(st, st)}, source {src}"
     print(f"\nBEAM report data by month: {label} (retrieved {stamp()})")
@@ -374,11 +374,11 @@ def run_beam_state(a, pathogen):
         print(f"No rows. The state may have reported no isolates in this period, or a filter does not match.{hint}\n")
         return
     rows = sorted(rows, key=lambda r: (int(r["year"]), int(r["month"])))
-    print(f"  {'Month':<11}{'Isolates':>9}{'Outbreak-assoc.':>17}{'New outbreaks*':>16}{'NARMS-sequenced':>17}  Note")
+    print(f"  {'Month':<11}{'Isolates':>9}{'Outbreak-assoc.':>17}{'New outbreaks*':>16}  Note")
     for i, r in enumerate(rows):
         note = "newest month: still accruing" if i == len(rows) - 1 else ""
         print(f"  {ym_label(r['year'], r['month']):<11}{int(num(r.get('n'))):>9}{int(num(r.get('ob'))):>17}"
-              f"{int(num(r.get('no'))):>16}{int(num(r.get('narms'))):>17}  {note}")
+              f"{int(num(r.get('no'))):>16}  {note}")
     print("\n* Summed across this state's rows; an outbreak can touch more than one serotype or source row, so read it as 'outbreaks were "
           "recognized', not an exact count. 'Outbreak-associated' means the isolate was linked to a recognized outbreak cluster.")
     print("State numbers are where the isolate was reported; they are not your jurisdiction's case counts. Small monthly numbers "
@@ -458,6 +458,8 @@ def run_nors(a):
         st = a.area.strip().upper().replace(".", "")
         name = CODE_TO_STATE.get(st, st.title()) if len(st) == 2 else st.title()
         clauses.append(f"upper(state) like {sq('%' + name.upper() + '%')}")
+    if a.serotype:
+        clauses.append(f"upper(serotype_or_genotype) like {sq('%' + a.serotype.strip().upper() + '%')}")
     if a.setting:
         clauses.append(f"upper(setting) like {sq('%' + a.setting.strip().upper() + '%')}")
     if a.food:
@@ -474,7 +476,8 @@ def run_nors(a):
     name, when, who = dataset_updated(NORS_ID)
     print(f"Dataset: {name} ({NORS_ID}), rows last updated {when}. Source: {who or 'CDC'}.")
     print("Filters: " + "; ".join(f"{k}={v}" for k, v in (("etiology", a.etiology), ("mode", a.primary_mode), ("state", a.area),
-                                                            ("setting", a.setting), ("food", a.food), ("since", a.since)) if v))
+                                                            ("serotype", a.serotype), ("setting", a.setting), ("food", a.food),
+                                                            ("since", a.since)) if v))
     t = tot[0] if tot else {}
     if not t or not int(num(t.get("outbreaks"))):
         print("\nNo outbreaks match. Etiology names are as reported (e.g. 'Norovirus', 'Salmonella enterica', 'Cryptosporidium', "
@@ -482,9 +485,22 @@ def run_nors(a):
         return
     print(f"\n  Outbreaks {int(num(t['outbreaks']))}, illnesses {int(num(t.get('ill')))}, hospitalizations {int(num(t.get('hosp')))}, "
           f"deaths {int(num(t.get('deaths')))}; years {t.get('y0')}-{t.get('y1')}")
-    for col, title in (("etiology", "Etiology"), ("primary_mode", "Primary mode"), ("setting", "Setting"),
-                       ("ifsac_category", "Food category (IFSAC)"), ("food_vehicle", "Food vehicle"),
-                       ("water_exposure", "Water exposure"), ("water_type", "Water type"), ("animal_type", "Animal type")):
+    pm = (a.primary_mode or "").strip().lower()
+    groups = [("etiology", "Etiology"), ("serotype_or_genotype", "Serotype or genotype"), ("primary_mode", "Primary mode"),
+              ("setting", "Setting"), ("ifsac_category", "Food category (IFSAC)"), ("food_vehicle", "Food vehicle"),
+              ("water_exposure", "Water exposure"), ("water_type", "Water type"), ("animal_type", "Animal type")]
+    skip = set()
+    if pm:
+        skip.add("primary_mode")
+    if pm and pm != "food":
+        skip |= {"ifsac_category", "food_vehicle"}
+    if pm and pm != "water":
+        skip |= {"water_exposure", "water_type"}
+    if pm and pm != "animal":
+        skip.add("animal_type")
+    for col, title in groups:
+        if col in skip:
+            continue
         g = soda(NORS_ID, {"$select": f"{col}, count(*) as n, sum(illnesses) as ill", "$where": f"{where} AND {col} IS NOT NULL",
                            "$group": col, "$order": "n DESC", "$limit": a.limit})
         if not g:
@@ -493,7 +509,7 @@ def run_nors(a):
         for r in g:
             print(f"    {int(num(r['n'])):>6} outbreaks {int(num(r.get('ill'))):>8} ill   {str(r.get(col))[:80]}")
     print("\nNORS covers outbreaks that health departments finished and reported, and the public file runs a year or more behind; "
-          "it cannot show a current outbreak. Use it in Step 7 to list vehicles and settings that have caused this agent's outbreaks "
+          "it cannot show a current outbreak. Multistate outbreaks are filed under state 'Multistate', so a state filter leaves them out. Use it in Step 7 to list vehicles and settings that have caused this agent's outbreaks "
           "before, then test them with your own data. Small counts can identify places: aggregate before sharing outside the team.\n")
 
 
@@ -513,7 +529,7 @@ def main():
     p.add_argument("--weeks", type=int, default=8)
     p.add_argument("--view", choices=["trend", "state", "serotypes", "concern"], help="beam: which BEAM table (default trend)")
     p.add_argument("--pathogen", help="beam: Salmonella, STEC, Campylobacter, Shigella or Vibrio")
-    p.add_argument("--serotype", help="beam: serotype or species, e.g. Enteritidis, O157, jejuni")
+    p.add_argument("--serotype", help="beam / nors: serotype, species or genotype, e.g. Enteritidis, O157, jejuni, GII.4")
     p.add_argument("--source-type", dest="source_type", help="beam state view: Human (default), Food, Animal, Environment or All")
     p.add_argument("--food", help="beam concern / nors: food category or vehicle text, e.g. Chicken, Leafy greens")
     p.add_argument("--months", type=int, default=12, help="beam: months to show (default 12)")
