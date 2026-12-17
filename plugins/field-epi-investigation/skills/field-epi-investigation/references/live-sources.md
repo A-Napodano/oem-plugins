@@ -68,7 +68,7 @@ How to read NORS:
 | Health alerts to clinicians and health departments | CDC Health Alert Network (HAN) | cdc.gov/han |
 | Weekly and published outbreak reports | CDC MMWR | cdc.gov/mmwr |
 | Respiratory illness activity | CDC respiratory illness data and FluView | cdc.gov/fluview |
-| Enteric bacterial isolates, serotypes, and foodborne/waterborne outbreak history | CDC BEAM Dashboard and NORS | cdc.gov/beam/dashboard, wwwn.cdc.gov/norsdashboard |
+| Enteric bacterial isolates, serotypes, and foodborne/waterborne outbreak history | CDC BEAM Dashboard and NORS | cdc.gov/beam/dashboard; NORS data at data.cdc.gov/d/5xkq-dg7x |
 | Community wastewater detections | CDC National Wastewater Surveillance System | cdc.gov/nwss |
 | Current case definitions | CDC NNDSS case definitions | ndc.services.cdc.gov |
 | International outbreaks | WHO Disease Outbreak News | who.int/emergencies/disease-outbreak-news |
