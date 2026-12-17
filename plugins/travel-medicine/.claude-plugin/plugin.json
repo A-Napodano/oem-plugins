@@ -1,0 +1,6 @@
+{
+  "name": "travel-medicine",
+  "version": "0.1.0",
+  "description": "Pre-travel consult support: pulls current CDC destination, CDC travel notice and State Department advisory data for an itinerary, drafts a clinician summary, and builds an interactive, printable patient handout.",
+  "author": { "name": "A-Napodano" }
+}

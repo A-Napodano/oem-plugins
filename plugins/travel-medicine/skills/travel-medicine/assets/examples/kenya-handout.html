@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Health Plan</title>
+<style>
+:root{
+  --ink:#1c2430; --muted:#5b6676; --line:#d9dee6; --bg:#f5f7fa; --card:#fff;
+  --accent:#0b5c7a; --accent-soft:#e3f1f6; --warn:#9a4a00; --warn-soft:#fff3e0;
+  --danger:#a1182b; --danger-soft:#fdecee; --ok:#2e6b30; --ok-soft:#e8f4e8;
+  --base:16px;
+}
+*{box-sizing:border-box}
+html{font-size:var(--base)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- toolbar (screen only) ---------- */
+.toolbar{position:sticky;top:0;z-index:10;background:#11303d;color:#fff;padding:8px 16px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem}
+.toolbar .title{font-weight:600;margin-right:auto}
+.toolbar button,.toolbar select{font:inherit;border:1px solid #4a6b78;background:#1d4757;color:#fff;
+  border-radius:6px;padding:5px 10px;cursor:pointer}
+.toolbar button[aria-pressed="true"]{background:#f2b632;color:#11303d;border-color:#f2b632}
+.toolbar button:focus-visible,.toolbar select:focus-visible{outline:2px solid #f2b632;outline-offset:2px}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:12px 16px}
+.panel.open{display:block}
+.panel h3{margin:.2rem 0 .6rem;font-size:1rem}
+.panel label{display:flex;gap:8px;align-items:center;padding:3px 0;font-size:.92rem}
+.panel .row{display:flex;gap:8px;align-items:center}
+.panel .row button{font-size:.8rem;padding:1px 7px;border:1px solid var(--line);background:#f6f8fb;border-radius:4px;cursor:pointer}
+.editing-banner{display:none;background:var(--warn-soft);color:var(--warn);border:1px solid #f0c48a;
+  border-radius:8px;padding:8px 12px;margin:12px 0;font-size:.9rem}
+body.editing .editing-banner{display:block}
+body.editing [data-edit]{outline:1px dashed #c9a24a;outline-offset:2px;border-radius:3px}
+body.editing [data-edit]:focus{outline:2px solid #f2b632;background:#fffdf3}
+
+/* ---------- document ---------- */
+header.doc{background:var(--card);border-bottom:4px solid var(--accent);padding:22px 0 16px;margin-bottom:8px}
+header.doc .wrap{padding-bottom:0}
+.clinic{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:1.9rem;margin:.2rem 0 .3rem;line-height:1.2}
+.subtitle{color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0 0}
+.fact{background:var(--accent-soft);border-radius:8px;padding:8px 12px}
+.fact b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+.fact span{font-size:.95rem}
+
+section.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:6px 20px 14px;break-inside:auto}
+section.sec.excluded{display:none}
+section.sec>h2{font-size:1.25rem;margin:.6rem 0 .4rem;display:flex;gap:10px;align-items:center}
+section.sec>h2 .ico{width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent-soft);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1rem}
+.sec p{margin:.4rem 0}
+.sec ul{margin:.3rem 0 .5rem;padding-left:1.3rem}
+.sec li{margin:.15rem 0}
+.callout{border-left:5px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin:.6rem 0}
+.callout.warn{border-color:#e08a1e;background:var(--warn-soft)}
+.callout.danger{border-color:var(--danger);background:var(--danger-soft)}
+.callout.ok{border-color:var(--ok);background:var(--ok-soft)}
+.callout b.lead{display:block}
+table.t{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.93rem}
+table.t th{text-align:left;background:#eef2f6;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.pill.given{background:var(--ok-soft);color:var(--ok)}
+.pill.recommended{background:var(--warn-soft);color:var(--warn)}
+.pill.consider{background:#eef0ff;color:#3a3f9a}
+.pill.uptodate{background:#eef2f6;color:#425066}
+.pill.declined{background:var(--danger-soft);color:var(--danger)}
+.pill.notneeded{background:#f2f2f2;color:#777}
+select.status{font:inherit;font-size:.8rem;border-radius:6px;border:1px solid var(--line);padding:2px 4px}
+.checklist{list-style:none;padding-left:0 !important}
+.checklist li{display:flex;gap:8px;align-items:flex-start}
+.checklist input{margin-top:.3rem;width:1.05rem;height:1.05rem;flex:none}
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:.6rem 0}
+.cal div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.cal b{display:block;font-size:.72rem;text-transform:uppercase;color:var(--muted);letter-spacing:.05em}
+.cal .d{font-size:1.1rem;font-weight:600}
+.calc-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:.4rem 0;font-size:.88rem}
+.calc-controls label{display:flex;flex-direction:column;gap:2px}
+.calc-controls input,.calc-controls select{font:inherit;border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.src{font-size:.8rem;color:var(--muted)}
+.src li{margin:.1rem 0}
+footer.doc{font-size:.78rem;color:var(--muted);margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
+.noprint{}
+@media (max-width:600px){h1{font-size:1.5rem} section.sec{padding:4px 12px 10px}}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:letter;margin:.55in .55in .6in}
+  :root{--base:11pt}
+  body{background:#fff}
+  .toolbar,.panel,.editing-banner,.noprint,.calc-controls{display:none !important}
+  header.doc{border-bottom-width:3px;padding-top:0}
+  .wrap{max-width:none;padding:0}
+  section.sec{border:none;border-top:1px solid var(--line);border-radius:0;padding:4px 0 6px;margin:8px 0}
+  section.sec>h2{break-after:avoid}
+  table.t tr,.callout,.cal{break-inside:avoid}
+  table.t thead{display:table-header-group}
+  select.status{display:none}
+  .pill{border:1px solid currentColor}
+  a{color:var(--ink);text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.75em;color:var(--muted);word-break:break-all}
+  body.editing [data-edit]{outline:none}
+  .checklist input{-webkit-appearance:none;appearance:none;border:1.5px solid #555;border-radius:3px}
+  .checklist input:checked{background:#555}
+}
+</style>
+</head>
+<body>
+<div class="toolbar" role="toolbar" aria-label="Handout tools">
+  <span class="title">Travel Health Plan: clinician tools</span>
+  <button type="button" id="btnEdit" aria-pressed="false" title="Click any outlined text to change it">Edit text</button>
+  <button type="button" id="btnSections" aria-expanded="false">Sections</button>
+  <select id="selSize" aria-label="Text size"><option value="15px">Text: small</option><option value="16px" selected>Text: normal</option><option value="18px">Text: large</option><option value="20px">Text: extra large</option></select>
+  <button type="button" id="btnPrint">Print / save PDF</button>
+  <button type="button" id="btnSave" title="Download this handout with your edits as a new HTML file">Download copy</button>
+  <button type="button" id="btnReset" title="Undo all edits and section choices made in this browser">Reset</button>
+</div>
+
+<div class="wrap">
+  <div class="panel" id="panelSections" aria-label="Choose and order sections">
+    <h3>Sections in this handout</h3>
+    <div id="sectionList"></div>
+    <p class="src">Unchecked sections are hidden on screen and in print. Use the arrows to reorder.</p>
+  </div>
+  <div class="editing-banner">Edit mode is on. Click outlined text to change it. Turn edit mode off before printing. Use <b>Download copy</b> to keep your changes as a file.</div>
+</div>
+
+<header class="doc">
+  <div class="wrap">
+    <div class="clinic" data-edit data-key="clinic.name" id="clinicName"></div>
+    <h1 data-edit data-key="title" id="docTitle"></h1>
+    <p class="subtitle" data-edit data-key="subtitle" id="docSubtitle"></p>
+    <div class="facts" id="facts"></div>
+  </div>
+</header>
+
+<main class="wrap" id="sections"></main>
+
+<div class="wrap">
+  <footer class="doc" id="footer"></footer>
+</div>
+
+<!-- Handout content. build_handout.py replaces the JSON below. -->
+<script type="application/json" id="handout-data">/*HANDOUT_DATA*/{"id": "handout-kenya-2026-12-17", "filename": "travel-health-plan-kenya", "title": "Your Travel Health Plan: Kenya", "subtitle": "Prepared for Traveler A · Feb 6, 2027 to Feb 20, 2027", "clinic": {"name": "Travel Medicine Clinic"}, "generated": "2026-12-17", "prepared_by": "Travel Medicine Clinic", "facts": [{"label": "Destinations", "value": "Kenya"}, {"label": "Travel dates", "value": "Feb 6, 2027 to Feb 20, 2027"}, {"label": "Purpose", "value": "Leave: safari and Mount Kenya trek"}, {"label": "State Dept: Kenya", "value": "Level 3: Reconsider travel"}], "sections": [{"id": "alerts", "title": "Current health and safety alerts", "icon": "!", "blocks": [{"type": "p", "text": "**[Global Polio](https://wwwnc.cdc.gov/travel/notices/level2/global-polio)** (Level 2 - Practice Enhanced Precautions). Some international destinations have circulating poliovirus. Before any international travel, make sure you are up to date on your polio vaccines."}, {"type": "p", "text": "**[Global Dengue](https://wwwnc.cdc.gov/travel/notices/level1/dengue-global)** (Level 1 - Practice Usual Precautions). Dengue is a year-round risk in many parts of the world, with outbreaks commonly occurring every 2–5 years. Travelers to risk areas should prevent mosquito bites."}, {"type": "p", "text": "**[Ebola Bundibugyo Virus Disease in Kenya](https://wwwnc.cdc.gov/travel/notices/level1/ebola-kenya)** (Level 1 - Practice Usual Precautions). The Kenyan Ministry of Health has confirmed an imported case, as well as other linked cases, of Ebola disease caused by Bundibugyo virus in Nairobi, Kenya."}, {"type": "p", "text": "**[Global Measles](https://wwwnc.cdc.gov/travel/notices/level1/measles-globe)** (Level 1 - Practice Usual Precautions). Measles cases are rising in many countries around the world. All international travelers should be fully vaccinated against measles with the measles-mumps-rubella (MMR) vaccine, according to CDC's measles vaccination recommendations for international travel."}, {"type": "callout", "tone": "danger", "title": "U.S. State Department: Kenya, Level 3: Reconsider travel", "text": "Reconsider travel to Kenya due to risk of health, crime, kidnapping, terrorism, unrest, and traffic safety. [Read the full advisory](https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html)."}, {"type": "p", "text": "Enroll your trip in the [Smart Traveler Enrollment Program (STEP)](https://step.state.gov/) so the U.S. embassy can reach you in an emergency."}]}, {"id": "vaccines", "title": "Vaccines for this trip", "icon": "💉", "blocks": [{"type": "p", "text": "Your clinician reviewed your vaccine record and marked a plan for each one. Some vaccines need more than one dose or take about 2 weeks to work, so finish the plan before you leave if you can."}, {"type": "vaccines", "rows": [{"name": "Routine vaccines", "why": "Make sure all your routine shots (MMR, tetanus/Tdap, chickenpox, polio, flu, and others) are up to date before every trip.", "status": "recommended", "note": ""}, {"name": "COVID-19", "why": "All eligible travelers should be up to date with their COVID-19 vaccines.", "status": "consider", "note": ""}, {"name": "Chikungunya", "why": "Chikungunya vaccination is generally not recommended.", "status": "notneeded", "note": ""}, {"name": "Cholera", "why": "Vaccination may be considered for children and adults who are traveling to areas of active cholera transmission.", "status": "consider", "note": ""}, {"name": "Hepatitis A", "why": "Recommended for unvaccinated travelers one year old or older going to Kenya.", "status": "recommended", "note": ""}, {"name": "Hepatitis B", "why": "Recommended for unvaccinated travelers younger than 60 years old traveling to Kenya.", "status": "recommended", "note": ""}, {"name": "Measles", "why": "Travelers are at risk of measles if they have not been fully vaccinated at least two weeks prior to departure, or have not had measles in the past, and travel internationally to areas where measles is spreading.", "status": "recommended", "note": ""}, {"name": "Meningococcal disease", "why": "Recommended for travelers 2 months old or older traveling to areas of Kenya that are part of the meningitis belt during the dry season (roughly December to June).", "status": "consider", "note": ""}, {"name": "Monkeypox", "why": "Monkeypox vaccination is recommended for any adult who anticipates any of the following activities during travel: Sexual or intimate contact with a new partner", "status": "consider", "note": ""}, {"name": "Polio", "why": "Vaccine recommendations: Adults traveling to Kenya who received a complete polio vaccination series as children may receive a single lifetime booster dose of inactivated polio vaccine; travelers who are unvaccinated or not fully vaccinated should receive a…", "status": "consider", "note": ""}, {"name": "Rabies", "why": "Dogs infected with rabies are commonly found in Kenya. Whether you need shots before the trip depends on your activities and how quickly you could reach care after a bite.", "status": "consider", "note": ""}, {"name": "Typhoid", "why": "Recommended for most travelers.", "status": "recommended", "note": ""}, {"name": "Yellow Fever", "why": "Vaccine is recommended for all travelers ≥9 months old. Vaccine is generally not recommended for travel limited to: the city of Nairobi (the capital); the counties of the former North Eastern Province (Mandera, Wajir, and Garissa); or the counties (except Taita-Taveta) of the former Coast Province (Kilifi, including the city of Malindi; Kwale; Lamu; Mombasa, including the city of Mombasa; Tana River). **Entry rules:** Direct travel from United States: Vaccine is not required; Travel from countries with risk for YF virus transmission: Vaccine is required for travelers ≥1 year old.", "status": "recommended", "note": ""}]}, {"type": "p", "text": "Bring your vaccine record with you. If you got a yellow fever vaccine, carry the signed yellow card (International Certificate of Vaccination) with your passport."}]}, {"id": "malaria", "title": "Malaria prevention", "icon": "🦟", "blocks": [{"type": "callout", "tone": "danger", "title": "Malaria can kill, and it can start up to a year after you get home.", "text": "If you get a fever during your trip or in the year after you return, see a doctor the same day and say you were in a malaria area."}, {"type": "p", "text": "**Kenya:** malaria is found in these areas:"}, {"type": "list", "items": ["All areas (including game parks) \u003c2,500 m (\u003c8,200 ft) elevation; rare cases in the highly urbanized central part of the city of Nairobi (the capital)"]}, {"type": "p", "text": "**Your malaria medicine.** Take every dose, including the doses after you leave. Most people who get malaria stopped their pills early or skipped doses."}, {"type": "malaria_calc", "drug": "atovaquone-proguanil", "arrive": "2027-02-06", "leave": "2027-02-20"}, {"type": "list", "items": ["Pills are not 100% protective. Also prevent mosquito bites, especially from dusk to dawn.", "Take the medicine with food and water to help an upset stomach."]}]}, {"id": "food", "title": "Food, water, and travelers' diarrhea", "icon": "🍽", "blocks": [{"type": "list", "items": ["Eat food that is cooked and served hot. Avoid food that has been sitting out at room temperature.", "Drink bottled water with an unbroken seal, or water that has been boiled or disinfected. Use it for brushing teeth too.", "Skip ice unless it was made from safe water. Avoid raw salads, peeled fruit you did not peel yourself, and unpasteurized milk.", "Wash hands with soap and water before eating. Carry hand sanitizer with at least 60% alcohol."]}, {"type": "callout", "title": "If you get diarrhea", "text": "Drink plenty of safe fluids. Oral rehydration salts help most. For mild diarrhea, loperamide (Imodium) can ease symptoms. If your clinician gave you an antibiotic, use it only for severe diarrhea or diarrhea with fever or blood, and follow the label."}, {"type": "p", "text": "Get medical care if you have a high fever, blood in your stool, you cannot keep fluids down, or you are not better after 2 to 3 days."}]}, {"id": "bugs", "title": "Prevent bug bites", "icon": "🛡", "blocks": [{"type": "p", "text": "Insects in this area can spread African Tick-Bite Fever, Chikungunya, Crimean-Congo Hemorrhagic Fever, Dengue, Leishmaniasis, Zika. There is no vaccine or medicine for most of these, so bite prevention is your main protection."}, {"type": "list", "items": ["Use an EPA-registered insect repellent on exposed skin: DEET (20% or more), picaridin, IR3535, oil of lemon eucalyptus (OLE) or PMD, or 2-undecanone. Put sunscreen on first, then repellent.", "Wear long sleeves and long pants. Treat clothing and gear with permethrin (do not put permethrin on skin).", "Stay in rooms with air conditioning or window screens, or sleep under a bed net.", "Check yourself for ticks every day after being outdoors."]}]}, {"id": "animals", "title": "Animals and rabies", "icon": "🐕", "blocks": [{"type": "p", "text": "Rabies is in animals here, including dogs, bats, and monkeys. It is almost always fatal once symptoms start, but it can be prevented if treated right away."}, {"type": "list", "items": ["Do not pet, feed, or handle animals, even ones that look friendly or tame.", "Supervise children around animals."]}, {"type": "callout", "tone": "warn", "title": "If an animal bites or scratches you", "text": "Wash the wound with soap and water for 15 minutes. Then get medical care **the same day**, even if you had rabies shots before. You may need more shots, and they can be hard to find in some places."}]}, {"id": "water", "title": "Swimming, water, and soil", "icon": "🌊", "blocks": [{"type": "list", "items": ["Do not swim, wade, or bathe in fresh water such as lakes, rivers, and streams. Chlorinated pools and the ocean are safer.", "Stay out of floodwater and mud. Cover cuts and scrapes with waterproof bandages.", "Wear shoes outdoors to avoid worms and parasites in soil."]}]}, {"id": "altitude", "title": "High altitude", "icon": "⛰", "blocks": [{"type": "p", "text": "You will be at about 4,985 m (16,356 ft)."}, {"type": "list", "items": ["Go up slowly. Above 3,000 m (about 10,000 ft), try not to raise your sleeping altitude more than 500 m (about 1,600 ft) a night, and rest a day every 3 to 4 days.", "Headache, nausea, tiredness, and poor sleep are signs of altitude sickness. Do not go higher until they are gone.", "Avoid alcohol for the first 48 hours at altitude. Drink enough water."]}, {"type": "callout", "tone": "danger", "title": "Go down right away if you have", "text": "confusion, trouble walking straight, shortness of breath at rest, or a cough with pink or frothy spit. These are emergencies."}, {"type": "p", "text": "Medicine to prevent altitude sickness (if prescribed): ______. Start it ______."}]}, {"id": "other", "title": "Other illnesses to know about", "icon": "ℹ", "blocks": [{"type": "table", "columns": ["Illness", "How you catch it", "How to protect yourself"], "rows": [["Marburg Virus Disease", "Touching infected animals (including bats and primates) or their body fluids; Touching body fluids (blood or sweat) from an infected person", "Avoid sick people; Avoid animals and areas where they live"], ["Rift Valley Fever", "Touching blood, body fluids, or tissue of infected livestock; Mosquito bite", "Avoid animals; Avoid bug bites"], ["Tuberculosis (TB)", "Breathe in TB bacteria that is in the air from an infected and contagious person coughing, speaking, or singing.", "Avoid sick people"]]}]}, {"id": "safety", "title": "Staying safe", "icon": "🚗", "blocks": [{"type": "list", "items": ["Road crashes are a leading cause of death in travelers. Wear a seat belt, avoid riding at night in rural areas, and wear a helmet on motorbikes and bicycles.", "Protect yourself from sun and heat: sunscreen SPF 15 or higher, a hat, shade, and plenty of fluids.", "If you have sex with a new partner, use a latex condom every time.", "Avoid tattoos, piercings, and injections with equipment that may not be sterile."]}]}, {"id": "care", "title": "Getting medical care abroad", "icon": "🏥", "blocks": [{"type": "list", "items": ["Check whether your health insurance covers you abroad. Consider travel health insurance and medical evacuation coverage.", "Know where to find good medical care at your destination. The U.S. embassy lists local doctors and hospitals.", "TRICARE beneficiaries: read [TRICARE's guide to overseas travel](https://newsroom.tricare.mil/News/TRICARE-News/Article/3850001/your-tricare-guide-to-overseas-travel) and save the TRICARE Overseas call center number for your region before you go."]}]}, {"id": "military", "title": "Official travel requirements", "icon": "★", "blocks": [{"type": "callout", "tone": "warn", "title": "Check before you go", "text": "Official and leave travel may have extra medical requirements set by DoD and the combatant command for your destination (for example in the [DoD Foreign Clearance Guide](https://www.fcg.pentagon.mil/)). Your unit or travel office can confirm what applies to you."}, {"type": "checklist", "items": ["Theater or country medical requirements confirmed with my unit or travel office", "Immunizations documented in my military health record", "Enough prescription medicine for the trip plus extra, with copies of prescriptions", "Medical readiness items current (for example dental, hearing, eyewear) if required"]}]}, {"id": "packing", "title": "Travel health kit checklist", "icon": "🎒", "blocks": [{"type": "checklist", "items": ["Your regular prescription medicines, in original labeled bottles, plus a few extra days' supply", "Malaria pills, enough for the whole course including after you leave", "Copies of prescriptions and a list of your medicines and allergies", "Insect repellent and permethrin for clothing", "Sunscreen and lip balm with SPF", "Hand sanitizer (at least 60% alcohol)", "Diarrhea medicine (loperamide) and oral rehydration salts", "Pain or fever reducer (acetaminophen or ibuprofen)", "Basic first-aid supplies and a digital thermometer", "Condoms", "Health insurance card and emergency contacts", "Vaccine record and yellow fever certificate", "Altitude medicine if prescribed"]}, {"type": "p", "text": "CDC's packing list for your destination: [Kenya](https://wwwnc.cdc.gov/travel/destinations/kenya/traveler/packing-list)"}]}, {"id": "after", "title": "After you get home", "icon": "🏠", "blocks": [{"type": "p", "text": "See a doctor and **tell them where you traveled** if you have:"}, {"type": "list", "items": ["Fever, especially in the first 3 months after you return (up to 1 year for malaria)", "Diarrhea that lasts more than 2 weeks", "A rash, skin sore, or wound that is not healing", "Cough or trouble breathing", "Any animal bite or scratch you did not get treated"]}, {"type": "p", "text": "Finish all doses of malaria medicine and any vaccine series you started."}]}, {"id": "notes", "title": "Notes from your clinician", "icon": "✎", "blocks": [{"type": "p", "text": "_______________________________________________"}]}, {"id": "sources", "title": "Where this information comes from", "icon": "🔗", "blocks": [{"type": "sources", "items": [{"label": "CDC Travelers' Health: Kenya", "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/kenya", "retrieved": "2026-12-17 03:50 UTC"}, {"label": "U.S. State Department travel advisory: Kenya", "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html", "retrieved": "2026-12-17 03:50 UTC"}, {"label": "CDC Yellow Book (Health Information for International Travel)", "url": "https://www.cdc.gov/yellow-book/"}]}]}], "footer": {"contact": "Questions? Call Travel Medicine Clinic at (555) 010-0000. After hours: call the hospital operator and ask for the on-call provider."}}</script>
+
+<script>
+(function(){
+"use strict";
+const DATA = JSON.parse(document.getElementById("handout-data").textContent.replace("/*HANDOUT_DATA*/",""));
+const STORE = "travel-handout:" + (DATA.id || location.pathname);
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch(e) { state = {}; }
+state.text = state.text || {}; state.checks = state.checks || {}; state.status = state.status || {};
+state.include = state.include || {}; state.order = state.order || null; state.calc = state.calc || {};
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(state)); } catch(e){} }
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Inline markup allowed in content strings: **bold**, [label](https://url)
+function inline(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function editable(key, html, tag, cls){
+  tag = tag || "span";
+  const v = (key in state.text) ? state.text[key] : html;
+  return `<${tag} data-edit data-key="${esc(key)}"${cls?` class="${cls}"`:""}>${v}</${tag}>`;
+}
+
+const STATUS = [["recommended","Recommended"],["given","Given today"],["consider","Consider / discuss"],
+  ["uptodate","Already up to date"],["notneeded","Not needed for this trip"],["declined","Declined"]];
+
+// ---------------- block renderers ----------------
+function renderBlock(b, key){
+  switch(b.type){
+    case "p": return editable(key, inline(b.text), "p");
+    case "list": return "<ul>" + b.items.map((t,i)=>editable(key+"."+i, inline(t), "li")).join("") + "</ul>";
+    case "callout": return `<div class="callout ${esc(b.tone||"")}">` +
+        (b.title ? editable(key+".t", inline(b.title), "b", "lead") : "") + editable(key, inline(b.text), "span") + "</div>";
+    case "checklist": return '<ul class="checklist">' + b.items.map((t,i)=>{
+        const k = key+"."+i, c = state.checks[k] ? " checked" : "";
+        return `<li><input type="checkbox" data-check="${esc(k)}" aria-label="${esc(t.replace(/\*\*/g,""))}"${c}>${editable(k, inline(t), "span")}</li>`;
+      }).join("") + "</ul>";
+    case "table": return '<table class="t"><thead><tr>' + b.columns.map(c=>`<th>${esc(c)}</th>`).join("") +
+        "</tr></thead><tbody>" + b.rows.map((r,i)=>"<tr>" + r.map((c,j)=>editable(`${key}.${i}.${j}`, inline(c), "td")).join("") + "</tr>").join("") + "</tbody></table>";
+    case "vaccines": return renderVaccines(b, key);
+    case "malaria_calc": return renderCalc(b, key);
+    case "sources": return '<ul class="src">' + b.items.map(s=>`<li>${s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`:esc(s.label)}${s.retrieved?` (checked ${esc(s.retrieved)})`:""}</li>`).join("") + "</ul>";
+    default: return "";
+  }
+}
+
+function renderVaccines(b, key){
+  let h = '<table class="t"><thead><tr><th>Vaccine or medicine</th><th>Why it matters for this trip</th><th>Plan</th></tr></thead><tbody>';
+  b.rows.forEach((r,i)=>{
+    const k = key+"."+i, st = state.status[k] || r.status || "recommended";
+    const label = (STATUS.find(s=>s[0]===st)||STATUS[0])[1];
+    h += `<tr data-vrow="${esc(k)}"><td>${editable(k+".n", "<b>"+inline(r.name)+"</b>", "span")}</td><td>${editable(k+".w", inline(r.why||""), "span")}</td>` +
+      `<td><span class="pill ${st}">${label}</span><br><select class="status noprint" data-status="${esc(k)}" aria-label="Plan for ${esc(r.name)}">` +
+      STATUS.map(s=>`<option value="${s[0]}"${s[0]===st?" selected":""}>${s[1]}</option>`).join("") + "</select>" +
+      (r.note !== undefined ? "<br>"+editable(k+".x", inline(r.note||""), "span", "src") : "") + "</td></tr>";
+  });
+  return h + "</tbody></table>";
+}
+
+// Malaria schedule: timing only. The dose comes from the prescription label.
+// startDays = latest start (days before arrival); after = days to continue after leaving.
+const DRUGS = {
+  "atovaquone-proguanil": {name:"Atovaquone-proguanil (Malarone)", freq:"once a day", startDays:1, startTxt:"1 to 2 days before you arrive", after:7, afterTxt:"every day while there and for 7 days after you leave"},
+  "doxycycline": {name:"Doxycycline", freq:"once a day", startDays:1, startTxt:"1 to 2 days before you arrive", after:28, afterTxt:"every day while there and for 4 weeks after you leave"},
+  "mefloquine": {name:"Mefloquine", freq:"once a week, same day each week", startDays:14, startTxt:"at least 2 weeks before you arrive", after:28, afterTxt:"weekly while there and for 4 weeks after you leave"},
+  "chloroquine": {name:"Chloroquine", freq:"once a week, same day each week", startDays:7, startTxt:"1 to 2 weeks before you arrive", after:28, afterTxt:"weekly while there and for 4 weeks after you leave"},
+  "primaquine": {name:"Primaquine", freq:"once a day", startDays:1, startTxt:"1 to 2 days before you arrive", after:7, afterTxt:"every day while there and for 7 days after you leave"},
+  "tafenoquine": {name:"Tafenoquine (Arakoda)", freq:"once a day for 3 days, then once a week", startDays:3, startTxt:"a daily loading dose on each of the 3 days before you leave", after:7, afterTxt:"weekly while there, then one last dose 7 days after your last weekly dose (in the week after you leave)"}
+};
+function fmt(d){ return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"}); }
+function addDays(iso, n){ const d = new Date(iso+"T12:00:00"); d.setDate(d.getDate()+n); return d; }
+function renderCalc(b, key){
+  const s = state.calc[key] || {};
+  const drug = s.drug || b.drug || "";
+  const arrive = s.arrive || b.arrive || "", leave = s.leave || b.leave || "";
+  let h = `<div class="calc-controls" data-calc="${esc(key)}">
+    <label>Medicine<select data-f="drug"><option value="">Choose…</option>${Object.entries(DRUGS).map(([k,v])=>`<option value="${k}"${k===drug?" selected":""}>${esc(v.name)}</option>`).join("")}</select></label>
+    <label>Arrive in malaria area<input type="date" data-f="arrive" value="${esc(arrive)}"></label>
+    <label>Leave malaria area<input type="date" data-f="leave" value="${esc(leave)}"></label></div>`;
+  const D = DRUGS[drug];
+  if (!D){ return h + '<p class="src noprint">Choose the prescribed medicine and the dates to show the schedule.</p>'; }
+  h += `<p><b>${esc(D.name)}</b>: take it ${esc(D.freq)}. Start ${esc(D.startTxt)}, then keep taking it ${esc(D.afterTxt)}.</p>`;
+  if (arrive && leave){
+    const start = addDays(arrive, -D.startDays), stop = addDays(leave, D.after);
+    h += `<div class="cal"><div><b>Start no later than</b><span class="d">${fmt(start)}</span></div>
+      <div><b>In the malaria area</b><span class="d">${fmt(addDays(arrive,0))} to ${fmt(addDays(leave,0))}</span></div>
+      <div><b>Last dose about</b><span class="d">${fmt(stop)}</span></div></div>`;
+    if (drug==="tafenoquine") h += '<p class="src">Tafenoquine: confirm the exact dates with your prescriber. The final dose is 7 days after your last weekly dose.</p>';
+  }
+  h += editable(key+".dose", "Dose: <b>as written on your prescription label</b>.", "p");
+  return h;
+}
+
+// ---------------- page ----------------
+function sectionOrder(){
+  const ids = DATA.sections.map(s=>s.id);
+  if (state.order && state.order.length) {
+    const o = state.order.filter(id=>ids.includes(id));
+    ids.forEach(id=>{ if(!o.includes(id)) o.push(id); });
+    return o;
+  }
+  return ids;
+}
+function included(s){ return (s.id in state.include) ? state.include[s.id] : s.include !== false; }
+
+function render(){
+  const setTxt = (id, key, val) => { const el = document.getElementById(id); el.innerHTML = (key in state.text) ? state.text[key] : inline(val||""); };
+  setTxt("clinicName","clinic.name", DATA.clinic && DATA.clinic.name || "Travel Medicine Clinic");
+  setTxt("docTitle","title", DATA.title || "Your Travel Health Plan");
+  setTxt("docSubtitle","subtitle", DATA.subtitle || "");
+  document.title = (DATA.title || "Travel Health Plan");
+  document.getElementById("facts").innerHTML = (DATA.facts||[]).map((f,i)=>
+    `<div class="fact"><b>${esc(f.label)}</b>${editable("fact."+i, inline(f.value), "span")}</div>`).join("");
+
+  const byId = Object.fromEntries(DATA.sections.map(s=>[s.id,s]));
+  document.getElementById("sections").innerHTML = sectionOrder().map(id=>{
+    const s = byId[id];
+    return `<section class="sec${included(s)?"":" excluded"}" id="sec-${esc(s.id)}" aria-labelledby="h-${esc(s.id)}">
+      <h2 id="h-${esc(s.id)}"><span class="ico" aria-hidden="true">${esc(s.icon||"•")}</span>${editable("h."+s.id, esc(s.title), "span")}</h2>
+      ${(s.blocks||[]).map((b,i)=>renderBlock(b, s.id+"."+i)).join("")}</section>`;
+  }).join("");
+
+  document.getElementById("sectionList").innerHTML = sectionOrder().map(id=>{
+    const s = byId[id];
+    return `<div class="row"><label><input type="checkbox" data-inc="${esc(id)}"${included(s)?" checked":""}> ${esc(s.title)}</label>
+      <button type="button" data-mv="${esc(id)}" data-d="-1" aria-label="Move ${esc(s.title)} up">↑</button>
+      <button type="button" data-mv="${esc(id)}" data-d="1" aria-label="Move ${esc(s.title)} down">↓</button></div>`;
+  }).join("");
+
+  const f = DATA.footer || {};
+  document.getElementById("footer").innerHTML =
+    editable("footer.contact", inline(f.contact || ""), "p") +
+    `<p>${inline(f.disclaimer || "This plan was prepared for your trip by your clinician. It does not replace medical advice. Travel health risks change: check the links before you go.")}</p>` +
+    `<p>Prepared ${esc(DATA.generated || "")}${DATA.prepared_by ? " by " + esc(DATA.prepared_by) : ""}.</p>`;
+  applyEditMode();
+}
+
+function applyEditMode(){
+  const on = document.body.classList.contains("editing");
+  document.querySelectorAll("[data-edit]").forEach(el=>{ el.contentEditable = on ? "true" : "false"; });
+}
+
+// ---------------- events ----------------
+document.addEventListener("input", e=>{
+  const el = e.target.closest && e.target.closest("[data-edit]");
+  if (el && el.dataset.key){ state.text[el.dataset.key] = el.innerHTML; save(); }
+});
+document.addEventListener("change", e=>{
+  const t = e.target;
+  if (t.dataset.check){ state.checks[t.dataset.check] = t.checked; save(); }
+  else if (t.dataset.status){ state.status[t.dataset.status] = t.value; save(); render(); }
+  else if (t.dataset.inc){ state.include[t.dataset.inc] = t.checked; save(); render(); document.getElementById("panelSections").classList.add("open"); }
+  else if (t.closest("[data-calc]")){
+    const box = t.closest("[data-calc]"), k = box.dataset.calc;
+    state.calc[k] = state.calc[k] || {}; state.calc[k][t.dataset.f] = t.value; save(); render();
+  }
+});
+document.addEventListener("click", e=>{
+  const mv = e.target.closest && e.target.closest("[data-mv]");
+  if (mv){
+    const o = sectionOrder(), i = o.indexOf(mv.dataset.mv), j = i + Number(mv.dataset.d);
+    if (j>=0 && j<o.length){ [o[i],o[j]] = [o[j],o[i]]; state.order = o; save(); render(); }
+  }
+});
+document.getElementById("btnEdit").onclick = function(){
+  const on = !document.body.classList.contains("editing");
+  document.body.classList.toggle("editing", on); this.setAttribute("aria-pressed", on); applyEditMode();
+};
+document.getElementById("btnSections").onclick = function(){
+  const p = document.getElementById("panelSections"); p.classList.toggle("open");
+  this.setAttribute("aria-expanded", p.classList.contains("open"));
+};
+const sel = document.getElementById("selSize");
+sel.onchange = ()=>{ document.documentElement.style.setProperty("--base", sel.value); state.size = sel.value; save(); };
+if (state.size){ sel.value = state.size; document.documentElement.style.setProperty("--base", state.size); }
+document.getElementById("btnPrint").onclick = ()=>{
+  document.body.classList.remove("editing"); document.getElementById("btnEdit").setAttribute("aria-pressed","false");
+  applyEditMode(); window.print();
+};
+document.getElementById("btnReset").onclick = ()=>{
+  if (!window.confirm("Undo all edits, checkmarks and section choices for this handout in this browser?")) return;
+  state = {text:{},checks:{},status:{},include:{},order:null,calc:{}}; save(); render();
+};
+// Download: the same file with the current edits baked into the data block.
+document.getElementById("btnSave").onclick = ()=>{
+  const copy = JSON.parse(JSON.stringify(DATA));
+  copy.saved_state = state;
+  copy.id = (DATA.id || "handout") + "-" + Date.now().toString(36);
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML.replace(
+    /(<script type="application\/json" id="handout-data">)[\s\S]*?(<\/script>)/,
+    (m, a, b) => a + JSON.stringify(copy).replace(/</g, "\\u003c") + b);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], {type:"text/html"}));
+  a.download = (DATA.filename || "travel-health-plan") + ".html";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+// A downloaded copy carries its edits; use them unless this browser already has newer ones.
+if (DATA.saved_state && !localStorage.getItem(STORE)){ state = Object.assign(state, DATA.saved_state); }
+render();
+})();
+</script>
+</body>
+</html>

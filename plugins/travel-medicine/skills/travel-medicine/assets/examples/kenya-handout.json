@@ -1,0 +1,494 @@
+{
+  "id": "handout-kenya-2026-12-17",
+  "filename": "travel-health-plan-kenya",
+  "title": "Your Travel Health Plan: Kenya",
+  "subtitle": "Prepared for Traveler A · Feb 6, 2027 to Feb 20, 2027",
+  "clinic": {
+    "name": "Travel Medicine Clinic"
+  },
+  "generated": "2026-12-17",
+  "prepared_by": "Travel Medicine Clinic",
+  "facts": [
+    {
+      "label": "Destinations",
+      "value": "Kenya"
+    },
+    {
+      "label": "Travel dates",
+      "value": "Feb 6, 2027 to Feb 20, 2027"
+    },
+    {
+      "label": "Purpose",
+      "value": "Leave: safari and Mount Kenya trek"
+    },
+    {
+      "label": "State Dept: Kenya",
+      "value": "Level 3: Reconsider travel"
+    }
+  ],
+  "sections": [
+    {
+      "id": "alerts",
+      "title": "Current health and safety alerts",
+      "icon": "!",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**[Global Polio](https://wwwnc.cdc.gov/travel/notices/level2/global-polio)** (Level 2 - Practice Enhanced Precautions). Some international destinations have circulating poliovirus. Before any international travel, make sure you are up to date on your polio vaccines."
+        },
+        {
+          "type": "p",
+          "text": "**[Global Dengue](https://wwwnc.cdc.gov/travel/notices/level1/dengue-global)** (Level 1 - Practice Usual Precautions). Dengue is a year-round risk in many parts of the world, with outbreaks commonly occurring every 2–5 years. Travelers to risk areas should prevent mosquito bites."
+        },
+        {
+          "type": "p",
+          "text": "**[Ebola Bundibugyo Virus Disease in Kenya](https://wwwnc.cdc.gov/travel/notices/level1/ebola-kenya)** (Level 1 - Practice Usual Precautions). The Kenyan Ministry of Health has confirmed an imported case, as well as other linked cases, of Ebola disease caused by Bundibugyo virus in Nairobi, Kenya."
+        },
+        {
+          "type": "p",
+          "text": "**[Global Measles](https://wwwnc.cdc.gov/travel/notices/level1/measles-globe)** (Level 1 - Practice Usual Precautions). Measles cases are rising in many countries around the world. All international travelers should be fully vaccinated against measles with the measles-mumps-rubella (MMR) vaccine, according to CDC's measles vaccination recommendations for international travel."
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "U.S. State Department: Kenya, Level 3: Reconsider travel",
+          "text": "Reconsider travel to Kenya due to risk of health, crime, kidnapping, terrorism, unrest, and traffic safety. [Read the full advisory](https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html)."
+        },
+        {
+          "type": "p",
+          "text": "Enroll your trip in the [Smart Traveler Enrollment Program (STEP)](https://step.state.gov/) so the U.S. embassy can reach you in an emergency."
+        }
+      ]
+    },
+    {
+      "id": "vaccines",
+      "title": "Vaccines for this trip",
+      "icon": "💉",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your clinician reviewed your vaccine record and marked a plan for each one. Some vaccines need more than one dose or take about 2 weeks to work, so finish the plan before you leave if you can."
+        },
+        {
+          "type": "vaccines",
+          "rows": [
+            {
+              "name": "Routine vaccines",
+              "why": "Make sure all your routine shots (MMR, tetanus/Tdap, chickenpox, polio, flu, and others) are up to date before every trip.",
+              "status": "recommended",
+              "note": ""
+            },
+            {
+              "name": "COVID-19",
+              "why": "All eligible travelers should be up to date with their COVID-19 vaccines.",
+              "status": "consider",
+              "note": ""
+            },
+            {
+              "name": "Chikungunya",
+              "why": "Chikungunya vaccination is generally not recommended.",
+              "status": "notneeded",
+              "note": ""
+            },
+            {
+              "name": "Cholera",
+              "why": "Vaccination may be considered for children and adults who are traveling to areas of active cholera transmission.",
+              "status": "consider",
+              "note": ""
+            },
+            {
+              "name": "Hepatitis A",
+              "why": "Recommended for unvaccinated travelers one year old or older going to Kenya.",
+              "status": "recommended",
+              "note": ""
+            },
+            {
+              "name": "Hepatitis B",
+              "why": "Recommended for unvaccinated travelers younger than 60 years old traveling to Kenya.",
+              "status": "recommended",
+              "note": ""
+            },
+            {
+              "name": "Measles",
+              "why": "Travelers are at risk of measles if they have not been fully vaccinated at least two weeks prior to departure, or have not had measles in the past, and travel internationally to areas where measles is spreading.",
+              "status": "recommended",
+              "note": ""
+            },
+            {
+              "name": "Meningococcal disease",
+              "why": "Recommended for travelers 2 months old or older traveling to areas of Kenya that are part of the meningitis belt during the dry season (roughly December to June).",
+              "status": "consider",
+              "note": ""
+            },
+            {
+              "name": "Monkeypox",
+              "why": "Monkeypox vaccination is recommended for any adult who anticipates any of the following activities during travel: Sexual or intimate contact with a new partner",
+              "status": "consider",
+              "note": ""
+            },
+            {
+              "name": "Polio",
+              "why": "Vaccine recommendations: Adults traveling to Kenya who received a complete polio vaccination series as children may receive a single lifetime booster dose of inactivated polio vaccine; travelers who are unvaccinated or not fully vaccinated should receive a…",
+              "status": "consider",
+              "note": ""
+            },
+            {
+              "name": "Rabies",
+              "why": "Dogs infected with rabies are commonly found in Kenya. Whether you need shots before the trip depends on your activities and how quickly you could reach care after a bite.",
+              "status": "consider",
+              "note": ""
+            },
+            {
+              "name": "Typhoid",
+              "why": "Recommended for most travelers.",
+              "status": "recommended",
+              "note": ""
+            },
+            {
+              "name": "Yellow Fever",
+              "why": "Vaccine is recommended for all travelers ≥9 months old. Vaccine is generally not recommended for travel limited to: the city of Nairobi (the capital); the counties of the former North Eastern Province (Mandera, Wajir, and Garissa); or the counties (except Taita-Taveta) of the former Coast Province (Kilifi, including the city of Malindi; Kwale; Lamu; Mombasa, including the city of Mombasa; Tana River). **Entry rules:** Direct travel from United States: Vaccine is not required; Travel from countries with risk for YF virus transmission: Vaccine is required for travelers ≥1 year old.",
+              "status": "recommended",
+              "note": ""
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bring your vaccine record with you. If you got a yellow fever vaccine, carry the signed yellow card (International Certificate of Vaccination) with your passport."
+        }
+      ]
+    },
+    {
+      "id": "malaria",
+      "title": "Malaria prevention",
+      "icon": "🦟",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Malaria can kill, and it can start up to a year after you get home.",
+          "text": "If you get a fever during your trip or in the year after you return, see a doctor the same day and say you were in a malaria area."
+        },
+        {
+          "type": "p",
+          "text": "**Kenya:** malaria is found in these areas:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "All areas (including game parks) <2,500 m (<8,200 ft) elevation; rare cases in the highly urbanized central part of the city of Nairobi (the capital)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Your malaria medicine.** Take every dose, including the doses after you leave. Most people who get malaria stopped their pills early or skipped doses."
+        },
+        {
+          "type": "malaria_calc",
+          "drug": "atovaquone-proguanil",
+          "arrive": "2027-02-06",
+          "leave": "2027-02-20"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pills are not 100% protective. Also prevent mosquito bites, especially from dusk to dawn.",
+            "Take the medicine with food and water to help an upset stomach."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food, water, and travelers' diarrhea",
+      "icon": "🍽",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Eat food that is cooked and served hot. Avoid food that has been sitting out at room temperature.",
+            "Drink bottled water with an unbroken seal, or water that has been boiled or disinfected. Use it for brushing teeth too.",
+            "Skip ice unless it was made from safe water. Avoid raw salads, peeled fruit you did not peel yourself, and unpasteurized milk.",
+            "Wash hands with soap and water before eating. Carry hand sanitizer with at least 60% alcohol."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "If you get diarrhea",
+          "text": "Drink plenty of safe fluids. Oral rehydration salts help most. For mild diarrhea, loperamide (Imodium) can ease symptoms. If your clinician gave you an antibiotic, use it only for severe diarrhea or diarrhea with fever or blood, and follow the label."
+        },
+        {
+          "type": "p",
+          "text": "Get medical care if you have a high fever, blood in your stool, you cannot keep fluids down, or you are not better after 2 to 3 days."
+        }
+      ]
+    },
+    {
+      "id": "bugs",
+      "title": "Prevent bug bites",
+      "icon": "🛡",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Insects in this area can spread African Tick-Bite Fever, Chikungunya, Crimean-Congo Hemorrhagic Fever, Dengue, Leishmaniasis, Zika. There is no vaccine or medicine for most of these, so bite prevention is your main protection."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Use an EPA-registered insect repellent on exposed skin: DEET (20% or more), picaridin, IR3535, oil of lemon eucalyptus (OLE) or PMD, or 2-undecanone. Put sunscreen on first, then repellent.",
+            "Wear long sleeves and long pants. Treat clothing and gear with permethrin (do not put permethrin on skin).",
+            "Stay in rooms with air conditioning or window screens, or sleep under a bed net.",
+            "Check yourself for ticks every day after being outdoors."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals",
+      "title": "Animals and rabies",
+      "icon": "🐕",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Rabies is in animals here, including dogs, bats, and monkeys. It is almost always fatal once symptoms start, but it can be prevented if treated right away."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Do not pet, feed, or handle animals, even ones that look friendly or tame.",
+            "Supervise children around animals."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "If an animal bites or scratches you",
+          "text": "Wash the wound with soap and water for 15 minutes. Then get medical care **the same day**, even if you had rabies shots before. You may need more shots, and they can be hard to find in some places."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "title": "Swimming, water, and soil",
+      "icon": "🌊",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Do not swim, wade, or bathe in fresh water such as lakes, rivers, and streams. Chlorinated pools and the ocean are safer.",
+            "Stay out of floodwater and mud. Cover cuts and scrapes with waterproof bandages.",
+            "Wear shoes outdoors to avoid worms and parasites in soil."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "altitude",
+      "title": "High altitude",
+      "icon": "⛰",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You will be at about 4,985 m (16,356 ft)."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Go up slowly. Above 3,000 m (about 10,000 ft), try not to raise your sleeping altitude more than 500 m (about 1,600 ft) a night, and rest a day every 3 to 4 days.",
+            "Headache, nausea, tiredness, and poor sleep are signs of altitude sickness. Do not go higher until they are gone.",
+            "Avoid alcohol for the first 48 hours at altitude. Drink enough water."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "danger",
+          "title": "Go down right away if you have",
+          "text": "confusion, trouble walking straight, shortness of breath at rest, or a cough with pink or frothy spit. These are emergencies."
+        },
+        {
+          "type": "p",
+          "text": "Medicine to prevent altitude sickness (if prescribed): ______. Start it ______."
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "Other illnesses to know about",
+      "icon": "ℹ",
+      "blocks": [
+        {
+          "type": "table",
+          "columns": [
+            "Illness",
+            "How you catch it",
+            "How to protect yourself"
+          ],
+          "rows": [
+            [
+              "Marburg Virus Disease",
+              "Touching infected animals (including bats and primates) or their body fluids; Touching body fluids (blood or sweat) from an infected person",
+              "Avoid sick people; Avoid animals and areas where they live"
+            ],
+            [
+              "Rift Valley Fever",
+              "Touching blood, body fluids, or tissue of infected livestock; Mosquito bite",
+              "Avoid animals; Avoid bug bites"
+            ],
+            [
+              "Tuberculosis (TB)",
+              "Breathe in TB bacteria that is in the air from an infected and contagious person coughing, speaking, or singing.",
+              "Avoid sick people"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Staying safe",
+      "icon": "🚗",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Road crashes are a leading cause of death in travelers. Wear a seat belt, avoid riding at night in rural areas, and wear a helmet on motorbikes and bicycles.",
+            "Protect yourself from sun and heat: sunscreen SPF 15 or higher, a hat, shade, and plenty of fluids.",
+            "If you have sex with a new partner, use a latex condom every time.",
+            "Avoid tattoos, piercings, and injections with equipment that may not be sterile."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": "Getting medical care abroad",
+      "icon": "🏥",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Check whether your health insurance covers you abroad. Consider travel health insurance and medical evacuation coverage.",
+            "Know where to find good medical care at your destination. The U.S. embassy lists local doctors and hospitals.",
+            "TRICARE beneficiaries: read [TRICARE's guide to overseas travel](https://newsroom.tricare.mil/News/TRICARE-News/Article/3850001/your-tricare-guide-to-overseas-travel) and save the TRICARE Overseas call center number for your region before you go."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "military",
+      "title": "Official travel requirements",
+      "icon": "★",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "warn",
+          "title": "Check before you go",
+          "text": "Official and leave travel may have extra medical requirements set by DoD and the combatant command for your destination (for example in the [DoD Foreign Clearance Guide](https://www.fcg.pentagon.mil/)). Your unit or travel office can confirm what applies to you."
+        },
+        {
+          "type": "checklist",
+          "items": [
+            "Theater or country medical requirements confirmed with my unit or travel office",
+            "Immunizations documented in my military health record",
+            "Enough prescription medicine for the trip plus extra, with copies of prescriptions",
+            "Medical readiness items current (for example dental, hearing, eyewear) if required"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packing",
+      "title": "Travel health kit checklist",
+      "icon": "🎒",
+      "blocks": [
+        {
+          "type": "checklist",
+          "items": [
+            "Your regular prescription medicines, in original labeled bottles, plus a few extra days' supply",
+            "Malaria pills, enough for the whole course including after you leave",
+            "Copies of prescriptions and a list of your medicines and allergies",
+            "Insect repellent and permethrin for clothing",
+            "Sunscreen and lip balm with SPF",
+            "Hand sanitizer (at least 60% alcohol)",
+            "Diarrhea medicine (loperamide) and oral rehydration salts",
+            "Pain or fever reducer (acetaminophen or ibuprofen)",
+            "Basic first-aid supplies and a digital thermometer",
+            "Condoms",
+            "Health insurance card and emergency contacts",
+            "Vaccine record and yellow fever certificate",
+            "Altitude medicine if prescribed"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "CDC's packing list for your destination: [Kenya](https://wwwnc.cdc.gov/travel/destinations/kenya/traveler/packing-list)"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "After you get home",
+      "icon": "🏠",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "See a doctor and **tell them where you traveled** if you have:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Fever, especially in the first 3 months after you return (up to 1 year for malaria)",
+            "Diarrhea that lasts more than 2 weeks",
+            "A rash, skin sore, or wound that is not healing",
+            "Cough or trouble breathing",
+            "Any animal bite or scratch you did not get treated"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Finish all doses of malaria medicine and any vaccine series you started."
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Notes from your clinician",
+      "icon": "✎",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "_______________________________________________"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Where this information comes from",
+      "icon": "🔗",
+      "blocks": [
+        {
+          "type": "sources",
+          "items": [
+            {
+              "label": "CDC Travelers' Health: Kenya",
+              "url": "https://wwwnc.cdc.gov/travel/destinations/traveler/none/kenya",
+              "retrieved": "2026-12-17 03:50 UTC"
+            },
+            {
+              "label": "U.S. State Department travel advisory: Kenya",
+              "url": "https://travel.state.gov/content/tsg_aem/us/en/home/international-travel/travel-advisories/destination.ken.html",
+              "retrieved": "2026-12-17 03:50 UTC"
+            },
+            {
+              "label": "CDC Yellow Book (Health Information for International Travel)",
+              "url": "https://www.cdc.gov/yellow-book/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "contact": "Questions? Call Travel Medicine Clinic at (555) 010-0000. After hours: call the hospital operator and ask for the on-call provider."
+  }
+}
