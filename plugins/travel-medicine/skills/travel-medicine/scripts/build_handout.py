@@ -216,7 +216,7 @@ def draft(trip, data):
             "Skip ice unless it was made from safe water. Avoid raw salads, peeled fruit you did not peel yourself, and unpasteurized milk.",
             "Wash hands with soap and water before eating. Carry hand sanitizer with at least 60% alcohol."]},
         {"type": "callout", "title": "If you get diarrhea",
-         "text": "Drink plenty of safe fluids. Oral rehydration salts help most. For mild diarrhea, loperamide (Imodium) can ease symptoms. Use the antibiotic your clinician gave you only for severe diarrhea or diarrhea with fever or blood, and follow the label."},
+         "text": "Drink plenty of safe fluids. Oral rehydration salts help most. For mild diarrhea, loperamide (Imodium) can ease symptoms. If your clinician gave you an antibiotic, use it only for severe diarrhea or diarrhea with fever or blood, and follow the label."},
         {"type": "p", "text": "Get medical care if you have a high fever, blood in your stool, you cannot keep fluids down, or you are not better after 2 to 3 days."}]})
 
     # Bugs --------------------------------------------------------------------

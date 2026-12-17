@@ -1,6 +1,6 @@
 # oem-plugins
 
-Nine Claude Code plugins shared for feedback.
+Ten Claude Code plugins shared for feedback.
 
 | Plugin | What it does |
 |---|---|
@@ -13,6 +13,7 @@ Nine Claude Code plugins shared for feedback.
 | `rca` | Guided root cause analysis with a toolkit of methods. |
 | `hseep-exercise-cycle` | HSEEP exercise coach: plan, run, evaluate and follow up on tabletop, drill and full-scale exercises. |
 | `humanitarian-response` | Humanitarian assessment, planning and sitreps using Sphere, cluster and UNHCR frameworks. |
+| `travel-medicine` | Pre-travel consults from current CDC and State Department data, with an editable, printable patient handout. |
 
 ## Install
 
@@ -29,6 +30,7 @@ Add the plugin marketplace with the first command, and install individual plugin
 /plugin install rca@oem-plugins
 /plugin install humanitarian-response@oem-plugins
 /plugin install hseep-exercise-cycle@oem-plugins
+/plugin install travel-medicine@oem-plugins
 ```
 
 Then `/reload-plugins`.

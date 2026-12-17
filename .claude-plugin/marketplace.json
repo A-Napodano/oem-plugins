@@ -51,6 +51,11 @@
       "name": "exposure-assessment",
       "source": "./plugins/exposure-assessment",
       "description": "Occupational exposure assessment: SEGs, sampling strategy, comparison to limits you supply, exposure categories, biological monitoring planning."
+    },
+    {
+      "name": "travel-medicine",
+      "source": "./plugins/travel-medicine",
+      "description": "Pre-travel consults: pulls current CDC destination, CDC travel notice and State Department advisory data, drafts a clinician summary, and builds an interactive, printable patient handout."
     }
   ]
 }
