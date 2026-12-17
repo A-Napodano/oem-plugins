@@ -1,0 +1,31 @@
+{
+  "_note": "Example trip profile. No names, DOB, SSN/DoD ID or other identifiers: use a label such as 'Traveler A'. Flags are true/false only.",
+  "clinic": {
+    "name": "Travel Medicine Clinic",
+    "phone": "(555) 010-0000",
+    "after_hours": "call the hospital operator and ask for the on-call provider",
+    "prepared_by": "Travel Medicine Clinic"
+  },
+  "traveler": {
+    "label": "Traveler A",
+    "age_group": "adult",
+    "military": true,
+    "pregnant": false,
+    "immunocompromised": false,
+    "chronic_conditions": false,
+    "vfr": false
+  },
+  "purpose": "Leave: safari and Mount Kenya trek",
+  "destinations": [
+    {
+      "country": "Kenya",
+      "areas": "Nairobi, Maasai Mara, Mount Kenya",
+      "arrive": "2027-02-06",
+      "leave": "2027-02-20"
+    }
+  ],
+  "activities": ["safari", "high altitude", "rural", "hiking", "animals"],
+  "max_altitude_m": 4985,
+  "accommodation": "hotels, tented camps, mountain huts",
+  "malaria_drug": "atovaquone-proguanil"
+}
