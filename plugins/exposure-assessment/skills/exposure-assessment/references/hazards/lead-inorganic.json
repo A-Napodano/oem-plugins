@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "lead-inorganic",
+  "name": "Lead, inorganic (as Pb)",
+  "last_updated": "2026-12-21",
+  "review_status": "Draft: checked against listed sources by an AI assistant; not yet reviewed by a qualified IH or OEM physician",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "cas": [
+    {
+      "number": "7439-92-1",
+      "substance": "Lead"
+    }
+  ],
+  "synonyms": [
+    "Plumbum",
+    "Lead metal",
+    "inorganic lead compounds (as Pb)"
+  ],
+  "limits": [
+    {
+      "agency": "OSHA",
+      "type": "PEL, 8-hour TWA",
+      "value": 50,
+      "units": "ug/m3",
+      "source": "gi",
+      "applies_to": "general industry"
+    },
+    {
+      "agency": "OSHA",
+      "type": "PEL, 8-hour TWA",
+      "value": 50,
+      "units": "ug/m3",
+      "source": "con",
+      "applies_to": "construction"
+    },
+    {
+      "agency": "OSHA",
+      "type": "Action level, 8-hour TWA",
+      "value": 30,
+      "units": "ug/m3",
+      "source": "gi",
+      "applies_to": "general industry"
+    },
+    {
+      "agency": "OSHA",
+      "type": "Action level, 8-hour TWA",
+      "value": 30,
+      "units": "ug/m3",
+      "source": "con",
+      "applies_to": "construction"
+    },
+    {
+      "agency": "NIOSH",
+      "type": "REL, 8-hour TWA",
+      "value": 0.05,
+      "units": "mg/m3",
+      "source": "npg"
+    },
+    {
+      "agency": "NIOSH",
+      "type": "IDLH",
+      "value": 100,
+      "units": "mg/m3",
+      "source": "npg"
+    }
+  ],
+  "extended_shift": {
+    "rule": "For a work day over 8 hours, PEL (ug/m3) = 400 / hours worked that day. Use this, not a generic adjustment model.",
+    "source": [
+      "gi",
+      "con"
+    ]
+  },
+  "sampling": {
+    "methods": {
+      "NIOSH": [
+        "7082",
+        "7105",
+        "7300",
+        "7301",
+        "7303",
+        "7700",
+        "7701",
+        "7702",
+        "9100",
+        "9102",
+        "9105"
+      ],
+      "OSHA": [
+        "ID206",
+        "ID121",
+        "ID125G"
+      ]
+    },
+    "source": "npg",
+    "note": "The list includes wipe and field-screening methods; confirm the air method, media, flow and volume with the laboratory.",
+    "required_monitoring": [
+      {
+        "text": "Personal full-shift samples (general industry: at least 7 continuous hours).",
+        "source": "gi"
+      },
+      {
+        "text": "At or above the action level but not above the PEL: at least every 6 months, until two consecutive results at least 7 days apart are below the action level.",
+        "source": [
+          "gi",
+          "con"
+        ]
+      },
+      {
+        "text": "Above the PEL: quarterly.",
+        "source": [
+          "gi",
+          "con"
+        ]
+      },
+      {
+        "text": "Construction: listed trigger tasks require interim protection (assumed exposure above the PEL, above 500 ug/m3 or above 2,500 ug/m3, depending on task) until exposure is assessed. See 1926.62(d)(2).",
+        "source": "con"
+      }
+    ]
+  },
+  "health": {
+    "routes": [
+      "inhalation",
+      "ingestion",
+      "skin and/or eye contact"
+    ],
+    "symptoms": [
+      "weakness, exhaustion",
+      "insomnia",
+      "facial pallor",
+      "anorexia, weight loss",
+      "constipation, abdominal pain, colic",
+      "anemia",
+      "gingival lead line",
+      "tremor",
+      "wrist and ankle paralysis",
+      "encephalopathy",
+      "kidney disease",
+      "eye irritation",
+      "hypertension"
+    ],
+    "target_organs": [
+      "eyes",
+      "gastrointestinal tract",
+      "central nervous system",
+      "kidneys",
+      "blood",
+      "gingival tissue"
+    ],
+    "source": "npg"
+  },
+  "medical_surveillance": {
+    "general_industry": {
+      "source": "gi",
+      "trigger": "At or above the action level for more than 30 days per year.",
+      "blood_lead_and_zpp": [
+        "Every 6 months",
+        "Every 2 months if the last BLL was >=40 ug/100 g, until two consecutive results are <40",
+        "At least monthly during medical removal",
+        "Follow-up test within 2 weeks of receiving a result at the removal criterion"
+      ],
+      "exam_frequency": [
+        "Before first assignment to an area at or above the action level",
+        "Annually if any BLL in the past 12 months was >=40 ug/100 g",
+        "As soon as possible for symptoms, reproductive concerns, or breathing difficulty with a respirator",
+        "As medically appropriate during removal or limitation"
+      ],
+      "exam_content": [
+        "Work and medical history (prior lead exposure, smoking, hygiene; GI, blood, kidney, cardiovascular, reproductive, neurological)",
+        "Physical exam (teeth, gums, blood, GI, kidney, cardiovascular, neurological; lungs if a respirator will be used)",
+        "Blood pressure",
+        "Blood lead, ZPP, hemoglobin, hematocrit, red cell indices, peripheral smear, BUN, serum creatinine",
+        "Urinalysis with microscopy",
+        "Other tests the physician judges necessary"
+      ],
+      "removal": "Remove (at or above action level exposure) for BLL >=60 ug/100 g confirmed by follow-up test; or average of last three tests (or all tests in previous 6 months, whichever is longer) >=50 ug/100 g, unless the last test is <40; or on a final medical determination.",
+      "return": "Two consecutive BLLs <40 ug/100 g, or a new final medical determination if that was the reason for removal.",
+      "removal_benefits": "Up to 18 months of medical removal protection benefits on each removal.",
+      "notification": "Written notice within 5 working days of results for BLL >=40 ug/100 g."
+    },
+    "construction": {
+      "source": "con",
+      "trigger": "Initial blood lead and ZPP for anyone at or above the action level on any day; full program if at or above it for more than 30 days in any 12 consecutive months.",
+      "blood_lead_and_zpp": [
+        "Every 2 months for the first 6 months, then every 6 months",
+        "Every 2 months if the last BLL was >=40 ug/dL, until two consecutive results are <40",
+        "At least monthly during medical removal",
+        "Follow-up test within 2 weeks of receiving a result at the removal criterion"
+      ],
+      "removal": "Remove for BLL >=50 ug/dL on a periodic and a follow-up test, or on a final medical determination.",
+      "return": "Two consecutive BLLs <40 ug/dL, or a new final medical determination if that was the reason for removal."
+    },
+    "recommendations_stricter_than_osha": {
+      "source": "bll",
+      "note": "Not OSHA requirements.",
+      "items": [
+        "CSTE blood lead reference value: 3.5 ug/dL",
+        "AOEC, ACOEM and CDPH: medical removal if one BLL exceeds 30 ug/dL",
+        "ACOEM and CDPH: medical removal for two consecutive BLLs of 20-29 ug/dL",
+        "ACOEM: avoid exposure raising BLL to 3.5 ug/dL or more in people who are or may become pregnant"
+      ]
+    }
+  },
+  "monitoring_programs": [
+    {
+      "program": "OSHA lead medical surveillance and medical removal protection",
+      "source": [
+        "gi",
+        "con"
+      ]
+    },
+    {
+      "program": "Respiratory protection (1910.134), when respirators are used",
+      "source": "gi"
+    },
+    {
+      "program": "Hazard training, repeated annually",
+      "source": [
+        "gi",
+        "con"
+      ]
+    }
+  ],
+  "first_aid": {
+    "eye": "Irrigate immediately",
+    "skin": "Soap flush promptly",
+    "breathing": "Respiratory support",
+    "swallow": "Medical attention immediately",
+    "source": "npg"
+  },
+  "controls_ppe": [
+    {
+      "text": "Engineering and work practice controls first; respirators supplement them. General industry compliance program applies above the PEL for more than 30 days per year.",
+      "source": "gi"
+    },
+    {
+      "text": "Do not clean with compressed air. Shovel, sweep or brush only if vacuuming or equivalent methods were tried and found ineffective.",
+      "source": "gi"
+    },
+    {
+      "text": "Above the PEL: protective clothing, change rooms, showers, lunchrooms, no food, tobacco or cosmetics in the area. Clean clothing at least weekly (daily above 200 ug/m3).",
+      "source": "gi"
+    },
+    {
+      "text": "Prevent skin and eye contact; wash skin daily; change clothing daily.",
+      "source": "npg"
+    }
+  ],
+  "remediation": "Site specific. Address the source (substitution, enclosure, local exhaust, wet or vacuum methods), decontaminate surfaces, and resample. Have a qualified IH specify abatement and clearance.",
+  "regulations": [
+    "29 CFR 1910.1025 (general industry)",
+    "29 CFR 1926.62 (construction)",
+    "29 CFR 1915.1025 (shipyard)"
+  ],
+  "sds": "Get the SDS for the exact product (manufacturer and product name) from the supplier or the workplace hazard communication file. A CAS number alone does not identify the right SDS.",
+  "gaps": [
+    "Army and DoD requirements (DA Pam 40-503, DoD 6055.05-M and local policy) were not checked.",
+    "State-plan limits and rules (for example California or Michigan) can be stricter and were not checked.",
+    "www.osha.gov refused automated access, so OSHA web guidance, methods pages and enforcement programs were not checked.",
+    "29 CFR 1915.1025 text was not checked; it is listed from the cross-reference in 1915.1000.",
+    "Pending OSHA rulemaking on the lead standard was not checked.",
+    "ACGIH TLVs and BEIs are not stored (copyrighted). Record them from your own reference in a *.local.json or *.local.md file."
+  ],
+  "sources": {
+    "gi": {
+      "title": "29 CFR 1910.1025 Lead",
+      "url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.1025",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "con": {
+      "title": "29 CFR 1926.62 Lead in construction",
+      "url": "https://www.ecfr.gov/current/title-29/part-1926/section-1926.62",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "npg": {
+      "title": "NIOSH Pocket Guide: Lead",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0368.html",
+      "version": "page last reviewed 2019-10-30",
+      "checked": "2026-12-21"
+    },
+    "bll": {
+      "title": "CDC/NIOSH Blood Lead Level Guidance",
+      "url": "https://www.cdc.gov/niosh/lead/bll-reference/index.html",
+      "version": "reviewed 2024-04-11",
+      "checked": "2026-12-21"
+    }
+  },
+  "change_log": [
+    {
+      "date": "2026-12-21",
+      "change": "Initial entry"
+    }
+  ]
+}

@@ -9,8 +9,9 @@ description: >
   work shifts, mixtures, BEI or biological monitoring, or how to write up an exposure assessment.
   Trigger on phrases like "exposure assessment," "SEG," "similar exposure group," "sampling strategy,"
   "compare to the TLV," "95th percentile," "GSD," "non-detects," "is this exposure acceptable,"
-  "biological monitoring," "BEI," "exposure profile." Works from the user's own limit values; it does not
-  supply TLVs or BEIs from memory.
+  "biological monitoring," "BEI," "exposure profile." Has dated reference files for inorganic lead,
+  manganese fume and isocyanates (OSHA and NIOSH values, surveillance, sampling methods, first aid).
+  Uses the user's own TLVs and BEIs; it never supplies them.
 ---
 
 # Exposure Assessment
@@ -23,6 +24,8 @@ Paths below are relative to this skill's folder.
 
 - `references/seg-and-sampling.md`: forming SEGs, how many workers and days, working with the lab, sample types, volume and detection limits, measurement error, blanks and labeling, non-detects. Read for Steps 2 and 4.
 - `references/interpretation.md`: lognormal statistics, exposure categories, decision logic, TWA, STEL and ceiling, extended shifts, mixtures, skin notations. Read for Step 5.
+- `references/hazards/`: one dated, sourced JSON file per hazard (limits, sampling methods, health effects, surveillance, first aid, controls, regulations, gaps). Read `index.json` first, then only the matching file. Covers inorganic lead, manganese fume and isocyanates. Read for Steps 1, 3, 4 and 6.
+- `scripts/check_hazards.py`: audits those files and lists entries not checked in a year.
 - `references/biological-monitoring.md`: when biological monitoring helps, timing, interpretation, privacy. Read for Step 6.
 - `scripts/exposure_stats.py`: the arithmetic. Standard library only. Run it instead of calculating by hand. Subcommands: `stats`, `twa`, `mixture`, `adjust`, `sampsize`, `minvol`, `sae`, `convert`. Quote non-detects in the shell, for example `"<0.05"`.
 - `assets/limits-notes-template.md`: where the user records limits from their own references. Keep the filled copy local.
@@ -30,7 +33,7 @@ Paths below are relative to this skill's folder.
 
 ## Rules that do not bend
 
-1. **Never state a TLV, BEI, PEL, REL or any exposure limit from memory as the number to use.** Limits change, ACGIH values are updated every year, and a wrong limit makes the whole assessment wrong. Take each limit from the user (their book, their notes, the CFR text they give you) and record **source, edition or year, units, averaging time and notations** next to it. If the user has not supplied one, say "limit not provided" and ask. You may point out that OSHA and NIOSH limits exist and hand off to `osha-standard-referencer` to look them up.
+1. **Never state any exposure limit from memory as the number to use.** Limits change and a wrong limit makes the whole assessment wrong. A limit comes from one of two places: the user (their book, notes or CFR text), or a `references/hazards/` file for OSHA and NIOSH values. Record **source, edition or date, units, averaging time and notations** next to it. When it comes from a hazard file, give the file's `last_updated`, `review_status` and source link, and ask the user to confirm it; if it was checked more than a year ago, say it is stale. If neither has it, say "limit not provided" and ask. TLVs and BEIs come only from the user. A value the user supplies that differs from the file is a conflict to point out, not to settle silently.
 2. **ACGIH material is copyrighted.** Use only the values the user gives you for this assessment. Do not reproduce tables from the user's book, and do not save their notes into any shared or published location. The notes template is for local use only.
 3. **Say what is measured and what is assumed.** Every table separates measured results from estimates and assumptions.
 4. **The decision belongs to the user and their IH program.** Offer a recommended category and next step with reasons. Where DA Pam 40-503, a unit program or a state rule sets the requirement, theirs overrides this skill.
@@ -55,7 +58,7 @@ Group workers who should have the same exposure profile because of the same agen
 
 ## Step 3: Limits
 
-For each agent in each SEG, fill the limit table from what the user supplies:
+For each agent in each SEG, fill the limit table from what the user supplies and, for OSHA and NIOSH values, from the hazard file if there is one (Rule 1). Carry over its relevant `gaps`, for example state-plan or Army requirements not checked:
 
 | Agent | Limit type (PEL / REL / TLV-TWA / STEL / C) | Value and units | Source and edition | Notations (skin, sensitizer, etc.) | Which applies and why |
 |---|---|---|---|---|---|

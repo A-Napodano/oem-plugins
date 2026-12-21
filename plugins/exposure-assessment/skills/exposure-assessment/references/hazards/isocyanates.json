@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "id": "isocyanates",
+  "name": "Isocyanates (diisocyanates): TDI, MDI, HDI, IPDI",
+  "last_updated": "2026-12-21",
+  "review_status": "Draft: checked against listed sources by an AI assistant; not yet reviewed by a qualified IH or OEM physician",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "cas": [
+    {
+      "number": "584-84-9",
+      "substance": "Toluene-2,4-diisocyanate (2,4-TDI)"
+    },
+    {
+      "number": "101-68-8",
+      "substance": "Methylene bisphenyl isocyanate (MDI)"
+    },
+    {
+      "number": "822-06-0",
+      "substance": "Hexamethylene diisocyanate (HDI monomer)"
+    },
+    {
+      "number": "4098-71-9",
+      "substance": "Isophorone diisocyanate (IPDI)"
+    }
+  ],
+  "synonyms": [
+    "diisocyanates",
+    "polyurethane hardener",
+    "two-part (2K) paint hardener",
+    "spray foam"
+  ],
+  "substances": [
+    {
+      "key": "tdi",
+      "name": "Toluene-2,4-diisocyanate (2,4-TDI)",
+      "cas": "584-84-9",
+      "synonyms": [
+        "TDI",
+        "2,4-TDI"
+      ],
+      "limits": [
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "z1",
+          "applies_to": "general industry"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "c55",
+          "applies_to": "construction"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "s1000",
+          "applies_to": "shipyard"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.14,
+          "units": "mg/m3",
+          "source": "z1",
+          "applies_to": "general industry"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.14,
+          "units": "mg/m3",
+          "source": "c55",
+          "applies_to": "construction"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.14,
+          "units": "mg/m3",
+          "source": "s1000",
+          "applies_to": "shipyard"
+        },
+        {
+          "agency": "NIOSH",
+          "type": "REL",
+          "value": null,
+          "units": null,
+          "source": "tdi",
+          "note": "Potential occupational carcinogen; no numeric REL (Pocket Guide Appendix A)."
+        },
+        {
+          "agency": "NIOSH",
+          "type": "IDLH",
+          "value": 2.5,
+          "units": "ppm",
+          "source": "tdi",
+          "note": "Listed as Ca [2.5 ppm]."
+        }
+      ],
+      "sampling": {
+        "methods": {
+          "NIOSH": [
+            "2535",
+            "5521",
+            "5522",
+            "5525"
+          ],
+          "OSHA": [
+            "18",
+            "33",
+            "42"
+          ]
+        },
+        "source": "tdi"
+      },
+      "health": {
+        "routes": [
+          "inhalation",
+          "ingestion",
+          "skin and/or eye contact"
+        ],
+        "symptoms": [
+          "eye, skin, nose and throat irritation",
+          "cough, choking",
+          "chest pain",
+          "nausea, vomiting, abdominal pain",
+          "bronchitis, bronchospasm, pulmonary edema",
+          "asthma",
+          "conjunctivitis",
+          "skin sensitization",
+          "potential occupational carcinogen"
+        ],
+        "target_organs": [
+          "eyes",
+          "skin",
+          "respiratory system"
+        ],
+        "source": "tdi"
+      },
+      "first_aid": {
+        "eye": "Irrigate immediately",
+        "skin": "Soap wash immediately",
+        "breathing": "Respiratory support",
+        "swallow": "Medical attention immediately",
+        "source": "tdi"
+      }
+    },
+    {
+      "key": "mdi",
+      "name": "Methylene bisphenyl isocyanate (MDI)",
+      "cas": "101-68-8",
+      "synonyms": [
+        "4,4'-diphenylmethane diisocyanate",
+        "MDI"
+      ],
+      "limits": [
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "z1",
+          "applies_to": "general industry"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "c55",
+          "applies_to": "construction"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "s1000",
+          "applies_to": "shipyard"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.2,
+          "units": "mg/m3",
+          "source": "z1",
+          "applies_to": "general industry"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.2,
+          "units": "mg/m3",
+          "source": "c55",
+          "applies_to": "construction"
+        },
+        {
+          "agency": "OSHA",
+          "type": "PEL, ceiling",
+          "value": 0.2,
+          "units": "mg/m3",
+          "source": "s1000",
+          "applies_to": "shipyard"
+        },
+        {
+          "agency": "NIOSH",
+          "type": "REL, TWA",
+          "value": 0.005,
+          "units": "ppm",
+          "source": "mdi",
+          "note": "0.05 mg/m3"
+        },
+        {
+          "agency": "NIOSH",
+          "type": "REL, ceiling (10 min)",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "mdi",
+          "note": "0.2 mg/m3"
+        },
+        {
+          "agency": "NIOSH",
+          "type": "IDLH",
+          "value": 75,
+          "units": "mg/m3",
+          "source": "mdi"
+        }
+      ],
+      "sampling": {
+        "methods": {
+          "NIOSH": [
+            "5521",
+            "5522",
+            "5525"
+          ],
+          "OSHA": [
+            "18"
+          ]
+        },
+        "source": "mdi"
+      },
+      "health": {
+        "routes": [
+          "inhalation",
+          "ingestion",
+          "skin and/or eye contact"
+        ],
+        "symptoms": [
+          "eye, nose and throat irritation",
+          "respiratory sensitization",
+          "cough, pulmonary secretions, chest pain, shortness of breath",
+          "asthma"
+        ],
+        "target_organs": [
+          "eyes",
+          "respiratory system"
+        ],
+        "source": "mdi"
+      },
+      "first_aid": {
+        "eye": "Irrigate immediately",
+        "skin": "Soap wash immediately",
+        "breathing": "Respiratory support",
+        "swallow": "Medical attention immediately",
+        "source": "mdi"
+      }
+    },
+    {
+      "key": "hdi",
+      "name": "Hexamethylene diisocyanate (HDI monomer)",
+      "cas": "822-06-0",
+      "synonyms": [
+        "HDI",
+        "1,6-diisocyanatohexane"
+      ],
+      "limits": [
+        {
+          "agency": "OSHA",
+          "type": "PEL",
+          "value": null,
+          "units": null,
+          "source": "hdi",
+          "note": "None listed."
+        },
+        {
+          "agency": "NIOSH",
+          "type": "REL, TWA",
+          "value": 0.005,
+          "units": "ppm",
+          "source": "hdi",
+          "note": "0.035 mg/m3"
+        },
+        {
+          "agency": "NIOSH",
+          "type": "REL, ceiling (10 min)",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "hdi",
+          "note": "0.140 mg/m3"
+        }
+      ],
+      "sampling": {
+        "methods": {
+          "NIOSH": [
+            "5521",
+            "5522",
+            "5525"
+          ],
+          "OSHA": [
+            "42"
+          ]
+        },
+        "source": "hdi"
+      },
+      "health": {
+        "routes": [
+          "inhalation",
+          "ingestion",
+          "skin and/or eye contact"
+        ],
+        "symptoms": [
+          "eye, skin and respiratory irritation",
+          "cough, shortness of breath, wheezing",
+          "bronchitis, pulmonary edema, asthma",
+          "corneal damage",
+          "skin blisters"
+        ],
+        "target_organs": [
+          "eyes",
+          "skin",
+          "respiratory system"
+        ],
+        "source": "hdi"
+      },
+      "first_aid": {
+        "eye": "Irrigate immediately",
+        "skin": "Soap flush immediately",
+        "breathing": "Respiratory support",
+        "swallow": "Medical attention immediately",
+        "source": "hdi"
+      }
+    },
+    {
+      "key": "ipdi",
+      "name": "Isophorone diisocyanate (IPDI)",
+      "cas": "4098-71-9",
+      "synonyms": [
+        "IPDI"
+      ],
+      "limits": [
+        {
+          "agency": "OSHA",
+          "type": "PEL",
+          "value": null,
+          "units": null,
+          "source": "ipdi",
+          "note": "None listed."
+        },
+        {
+          "agency": "NIOSH",
+          "type": "REL, TWA",
+          "value": 0.005,
+          "units": "ppm",
+          "source": "ipdi",
+          "note": "0.045 mg/m3; skin notation"
+        },
+        {
+          "agency": "NIOSH",
+          "type": "REL, STEL",
+          "value": 0.02,
+          "units": "ppm",
+          "source": "ipdi",
+          "note": "0.180 mg/m3; skin notation"
+        }
+      ],
+      "sampling": {
+        "methods": {
+          "NIOSH": [
+            "5525"
+          ],
+          "OSHA": [
+            "PV2034"
+          ]
+        },
+        "source": "ipdi"
+      },
+      "health": {
+        "routes": [
+          "inhalation",
+          "skin absorption",
+          "ingestion",
+          "skin and/or eye contact"
+        ],
+        "symptoms": [
+          "eye, skin and respiratory irritation",
+          "chest tightness, shortness of breath, cough, sore throat",
+          "bronchitis, wheezing, pulmonary edema",
+          "possible respiratory sensitization, asthma"
+        ],
+        "target_organs": [
+          "eyes",
+          "skin",
+          "respiratory system"
+        ],
+        "source": "ipdi"
+      },
+      "first_aid": {
+        "eye": "Irrigate immediately",
+        "skin": "Water flush immediately",
+        "breathing": "Respiratory support",
+        "swallow": "Medical attention immediately",
+        "source": "ipdi"
+      }
+    }
+  ],
+  "medical_surveillance": {
+    "required": null,
+    "note": "No isocyanate-specific OSHA standard was identified. The items below are NIOSH recommendations written for MDI spray-on bed liner work; applying them to other isocyanates is a judgment call.",
+    "recommendations": {
+      "source": "alert",
+      "preplacement": [
+        "Standardized questionnaire with medical and work history, emphasizing respiratory and allergic conditions",
+        "Physical exam centered on the respiratory tract",
+        "Baseline spirometry (FEV1, FVC)"
+      ],
+      "periodic": [
+        "History update every 6 months for the first 24 months of potential exposure, then annually",
+        "Spirometry every 1 to 2 years",
+        "More often if health status changes or controls may have lapsed"
+      ],
+      "removal": [
+        "Remove any worker with signs or symptoms of exposure; medical evaluation before return",
+        "A sensitized worker must not return to work with the agent"
+      ]
+    }
+  },
+  "monitoring_programs": [
+    {
+      "program": "Respiratory protection (1910.134), when respirators are used"
+    },
+    {
+      "program": "Medical monitoring for asthma and sensitization (recommended)",
+      "source": "alert"
+    },
+    {
+      "program": "Hazard communication training"
+    }
+  ],
+  "controls_ppe": [
+    {
+      "text": "Isolate spraying in an exhaust-ventilated enclosure under negative pressure; keep ventilation running afterward.",
+      "source": "alert"
+    },
+    {
+      "text": "Spraying MDI: full-facepiece supplied-air respirator in pressure-demand or other positive-pressure mode, with hooded coveralls, chemical-resistant gloves and footwear.",
+      "source": "alert"
+    },
+    {
+      "text": "Re-entry after spraying MDI: at minimum a full-facepiece air-purifying respirator with organic vapor/N95 cartridges and a change-out schedule.",
+      "source": "alert"
+    },
+    {
+      "text": "Prevent skin and eye contact. NIOSH respirator tables differ by compound (for TDI, the most protective at any detectable concentration).",
+      "source": [
+        "tdi",
+        "mdi",
+        "hdi",
+        "ipdi"
+      ]
+    }
+  ],
+  "remediation": "Site specific. Stop the release, evacuate and ventilate, and follow the product SDS for spill neutralization and disposal. Do not seal isocyanate waste tightly: reaction with water releases carbon dioxide (general guidance; confirm with the SDS).",
+  "regulations": [
+    "29 CFR 1910.1000 Table Z-1",
+    "29 CFR 1926.55",
+    "29 CFR 1915.1000",
+    "29 CFR 1910.134 (if respirators are used)",
+    "29 CFR 1910.1200 (hazard communication)"
+  ],
+  "sds": "Get the SDS for the exact product (manufacturer and product name) from the supplier or the workplace hazard communication file. A CAS number alone does not identify the right SDS. Check both parts of two-part products and list every isocyanate named.",
+  "gaps": [
+    "Army and DoD requirements (DA Pam 40-503, DoD 6055.05-M and local policy) were not checked.",
+    "State-plan limits and rules (for example California or Michigan) can be stricter and were not checked.",
+    "www.osha.gov refused automated access, so OSHA web guidance, methods pages and enforcement programs were not checked. This includes any isocyanate emphasis program.",
+    "HDI and other polyisocyanates, prepolymers and 2,6-TDI have no limits recorded here; check the SDS and other references.",
+    "The NIOSH 1996 diisocyanate alert and isocyanate topic page were not checked.",
+    "ACGIH TLVs and BEIs are not stored (copyrighted). Record them from your own reference in a *.local.json or *.local.md file."
+  ],
+  "sources": {
+    "z1": {
+      "title": "29 CFR 1910.1000 Table Z-1 (general industry)",
+      "url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.1000",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "c55": {
+      "title": "29 CFR 1926.55 (construction)",
+      "url": "https://www.ecfr.gov/current/title-29/part-1926/section-1926.55",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "s1000": {
+      "title": "29 CFR 1915.1000 (shipyard)",
+      "url": "https://www.ecfr.gov/current/title-29/part-1915/section-1915.1000",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "tdi": {
+      "title": "NIOSH Pocket Guide: Toluene-2,4-diisocyanate",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0621.html",
+      "version": "page last reviewed 2019-10-30",
+      "checked": "2026-12-21"
+    },
+    "mdi": {
+      "title": "NIOSH Pocket Guide: Methylene bisphenyl isocyanate",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0413.html",
+      "version": "page last reviewed 2019-10-30",
+      "checked": "2026-12-21"
+    },
+    "hdi": {
+      "title": "NIOSH Pocket Guide: Hexamethylene diisocyanate",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0320.html",
+      "version": "page last reviewed 2019-10-30",
+      "checked": "2026-12-21"
+    },
+    "ipdi": {
+      "title": "NIOSH Pocket Guide: Isophorone diisocyanate",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0356.html",
+      "version": "page last reviewed 2019-10-30",
+      "checked": "2026-12-21"
+    },
+    "alert": {
+      "title": "NIOSH Alert 2006-149: Preventing Asthma and Death from MDI Exposure During Spray-on Truck Bed Liner and Related Applications",
+      "url": "https://www.cdc.gov/niosh/docs/2006-149/pdfs/2006-149.pdf",
+      "version": "September 2006",
+      "checked": "2026-12-21"
+    }
+  },
+  "change_log": [
+    {
+      "date": "2026-12-21",
+      "change": "Initial entry"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 # Personal notes and copyrighted reference excerpts: keep local
 *.local.md
+*.local.json
 acgih-notes*
 .DS_Store
 __pycache__/

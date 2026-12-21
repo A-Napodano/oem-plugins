@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "id": "manganese-fume",
+  "name": "Manganese fume and compounds (as Mn), including manganese oxide fume",
+  "last_updated": "2026-12-21",
+  "review_status": "Draft: checked against listed sources by an AI assistant; not yet reviewed by a qualified IH or OEM physician",
+  "reviewed_by": null,
+  "reviewed_on": null,
+  "cas": [
+    {
+      "number": "7439-96-5",
+      "substance": "Manganese (metal; used for compounds and fume as Mn)"
+    },
+    {
+      "number": "1317-35-7",
+      "substance": "Manganese tetroxide, Mn3O4 (has its own NIOSH listing)"
+    }
+  ],
+  "synonyms": [
+    "welding fume manganese",
+    "manganese oxide fume",
+    "manganese tetroxide",
+    "trimanganese tetraoxide"
+  ],
+  "limits": [
+    {
+      "agency": "OSHA",
+      "type": "PEL, ceiling",
+      "value": 5,
+      "units": "mg/m3 as Mn",
+      "source": "z1",
+      "applies_to": "general industry, manganese fume and compounds",
+      "note": "Ceiling: do not average into an 8-hour TWA."
+    },
+    {
+      "agency": "OSHA",
+      "type": "PEL, ceiling",
+      "value": 5,
+      "units": "mg/m3 as Mn",
+      "source": "c55",
+      "applies_to": "construction"
+    },
+    {
+      "agency": "OSHA",
+      "type": "PEL, ceiling",
+      "value": 5,
+      "units": "mg/m3 as Mn",
+      "source": "s1000",
+      "applies_to": "shipyard"
+    },
+    {
+      "agency": "NIOSH",
+      "type": "REL, TWA",
+      "value": 1,
+      "units": "mg/m3 as Mn",
+      "source": "npg"
+    },
+    {
+      "agency": "NIOSH",
+      "type": "REL, STEL",
+      "value": 3,
+      "units": "mg/m3 as Mn",
+      "source": "npg"
+    },
+    {
+      "agency": "NIOSH",
+      "type": "IDLH",
+      "value": 500,
+      "units": "mg/m3 as Mn",
+      "source": "npg"
+    }
+  ],
+  "sampling": {
+    "methods": {
+      "NIOSH": [
+        "7300",
+        "7301",
+        "7303",
+        "9102"
+      ],
+      "OSHA": [
+        "ID121",
+        "ID125G"
+      ]
+    },
+    "source": "npg",
+    "note": "The list includes a wipe method. Confirm the air method and the particle size fraction your limit names (inhalable or respirable) with the laboratory."
+  },
+  "health": {
+    "routes": [
+      "inhalation",
+      "ingestion"
+    ],
+    "symptoms": [
+      "manganism (parkinsonian syndrome)",
+      "weakness, insomnia, confusion",
+      "metal fume fever",
+      "low-back pain",
+      "vomiting",
+      "malaise",
+      "kidney damage"
+    ],
+    "target_organs": [
+      "respiratory system",
+      "central nervous system",
+      "blood",
+      "kidneys"
+    ],
+    "source": "npg",
+    "notes": [
+      {
+        "text": "NIOSH reports that some studies found poorer performance on brain function and motor tests in welders exposed below 0.2 mg/m3, well under the OSHA ceiling and NIOSH REL. Compliance with those limits does not show the exposure is without effect.",
+        "source": "weld"
+      }
+    ]
+  },
+  "medical_surveillance": {
+    "required": null,
+    "note": "No manganese-specific OSHA standard was identified, so surveillance rests on program policy and clinical judgment. A focused neurological and respiratory history and exam is reasonable for exposed welders; this is a suggestion, not a sourced requirement."
+  },
+  "monitoring_programs": [
+    {
+      "program": "Hazard communication, including welding consumables",
+      "source": "weld_reg"
+    },
+    {
+      "program": "Respiratory protection (1910.134), when respirators are used"
+    }
+  ],
+  "first_aid": {
+    "breathing": "Respiratory support",
+    "swallow": "Medical attention immediately",
+    "source": "npg"
+  },
+  "controls_ppe": [
+    {
+      "text": "Provide local exhaust or general ventilation to keep fumes below the 1910.1000 limits.",
+      "source": "weld_reg"
+    },
+    {
+      "text": "Confined-space welding can significantly raise exposure; ventilation is a prerequisite.",
+      "source": [
+        "weld",
+        "weld_reg"
+      ]
+    },
+    {
+      "text": "Manganese content of wire, rod, flux and base metal changes exposure; check the consumable SDS and consider lower-manganese consumables where the weld specification allows.",
+      "source": "weld"
+    },
+    {
+      "text": "NIOSH respirator recommendation up to 10 mg/m3: N95/R95/P95 or better particulate respirator, or supplied air (APF 10).",
+      "source": "npg"
+    }
+  ],
+  "remediation": "Site specific. Improve source capture, adjust process or consumable, clean settled dust without dry sweeping or compressed air (general practice, not from the listed sources), and resample.",
+  "regulations": [
+    "29 CFR 1910.1000 Table Z-1",
+    "29 CFR 1926.55",
+    "29 CFR 1915.1000",
+    "29 CFR 1910.252(c) (welding ventilation and hazard communication)",
+    "29 CFR 1910.134 (if respirators are used)"
+  ],
+  "sds": "Get the SDS for the exact product (manufacturer and product name) from the supplier or the workplace hazard communication file. A CAS number alone does not identify the right SDS. For welding, get the SDS for each electrode, wire and flux.",
+  "gaps": [
+    "Army and DoD requirements (DA Pam 40-503, DoD 6055.05-M and local policy) were not checked.",
+    "State-plan limits and rules (for example California or Michigan) can be stricter and were not checked.",
+    "www.osha.gov refused automated access, so OSHA web guidance, methods pages and enforcement programs were not checked.",
+    "Welding fume also contains other agents (for example hexavalent chromium, nickel, gases); assess them separately.",
+    "ACGIH TLVs and BEIs are not stored (copyrighted). Record them from your own reference in a *.local.json or *.local.md file."
+  ],
+  "sources": {
+    "z1": {
+      "title": "29 CFR 1910.1000 Table Z-1 (general industry)",
+      "url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.1000",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "c55": {
+      "title": "29 CFR 1926.55 (construction)",
+      "url": "https://www.ecfr.gov/current/title-29/part-1926/section-1926.55",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "s1000": {
+      "title": "29 CFR 1915.1000 (shipyard)",
+      "url": "https://www.ecfr.gov/current/title-29/part-1915/section-1915.1000",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    },
+    "npg": {
+      "title": "NIOSH Pocket Guide: Manganese compounds and fume (as Mn)",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0379.html",
+      "version": "page last reviewed 2019-10-30",
+      "checked": "2026-12-21"
+    },
+    "npg_mn3o4": {
+      "title": "NIOSH Pocket Guide: Manganese tetroxide",
+      "url": "https://www.cdc.gov/niosh/npg/npgd0381.html",
+      "version": "page last reviewed 2019-10-30",
+      "checked": "2026-12-21"
+    },
+    "weld": {
+      "title": "CDC/NIOSH Welding Fumes and Manganese",
+      "url": "https://www.cdc.gov/niosh/welding/about/index.html",
+      "version": "dated 2026-07-16",
+      "checked": "2026-12-21"
+    },
+    "weld_reg": {
+      "title": "29 CFR 1910.252 Welding, general requirements",
+      "url": "https://www.ecfr.gov/current/title-29/part-1910/section-1910.252",
+      "version": "eCFR text as of 2026-12-17",
+      "checked": "2026-12-21"
+    }
+  },
+  "change_log": [
+    {
+      "date": "2026-12-21",
+      "change": "Initial entry"
+    }
+  ]
+}

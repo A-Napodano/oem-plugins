@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "hazards": [
+    {
+      "id": "lead-inorganic",
+      "file": "lead-inorganic.json",
+      "name": "Lead, inorganic (as Pb)",
+      "cas": [
+        "7439-92-1"
+      ],
+      "synonyms": [
+        "Plumbum",
+        "Lead metal",
+        "inorganic lead compounds (as Pb)"
+      ],
+      "last_updated": "2026-12-21"
+    },
+    {
+      "id": "manganese-fume",
+      "file": "manganese-fume.json",
+      "name": "Manganese fume and compounds (as Mn), including manganese oxide fume",
+      "cas": [
+        "7439-96-5",
+        "1317-35-7"
+      ],
+      "synonyms": [
+        "welding fume manganese",
+        "manganese oxide fume",
+        "manganese tetroxide",
+        "trimanganese tetraoxide"
+      ],
+      "last_updated": "2026-12-21"
+    },
+    {
+      "id": "isocyanates",
+      "file": "isocyanates.json",
+      "name": "Isocyanates (diisocyanates): TDI, MDI, HDI, IPDI",
+      "cas": [
+        "584-84-9",
+        "101-68-8",
+        "822-06-0",
+        "4098-71-9"
+      ],
+      "synonyms": [
+        "diisocyanates",
+        "polyurethane hardener",
+        "two-part (2K) paint hardener",
+        "spray foam"
+      ],
+      "last_updated": "2026-12-21"
+    }
+  ]
+}

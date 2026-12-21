@@ -4,8 +4,11 @@ Plans and interprets an occupational exposure assessment: group workers into sim
 
 **For:** OEM residents and IH staff after a walk-through (see `ih-site-visit`) who need to turn hazards into an exposure decision.
 
+## Hazard reference files
+Dated, sourced files for **inorganic lead, manganese fume and isocyanates**: OSHA and NIOSH limits, sampling method numbers, health effects, medical surveillance, first aid, controls and regulations. They are drafts awaiting review by a qualified IH, and each lists what was not checked. See `skills/exposure-assessment/references/hazards/README.md` to update them.
+
 ## Your limits stay yours
-The skill **does not contain TLVs, BEIs, PELs or RELs**. You give it the values from your own references (your ACGIH book, the CFR, NIOSH) and it records the source, edition, units and notations next to each. ACGIH material is copyrighted, so this plugin never bundles it. `assets/limits-notes-template.md` is a form for your notes. Save your filled copy as `*.local.md`; the repo's `.gitignore` excludes those files.
+The skill **does not contain TLVs or BEIs**, and has PELs and RELs only for the hazards above. You give it other values from your own references (your ACGIH book, the CFR, NIOSH) and it records the source, edition, units and notations next to each. ACGIH material is copyrighted, so this plugin never bundles it. `assets/limits-notes-template.md` is a form for your notes. Save your filled copy as `*.local.md`; the repo's `.gitignore` excludes those files.
 
 ## Try these prompts
 - "I walked a welding shop. Help me set up SEGs and a sampling plan for manganese."
@@ -17,6 +20,7 @@ The skill **does not contain TLVs, BEIs, PELs or RELs**. You give it the values 
 ## What's inside
 - Step-by-step workflow: intake, SEGs, limits, sampling, interpretation, biological monitoring, write-up.
 - `scripts/exposure_stats.py` (Python standard library): lognormal statistics, 95th percentile, tolerance limit, exposure category, TWA, mixtures, extended-shift adjustment, sample size.
+- `references/hazards/` and `scripts/check_hazards.py`: hazard data and its audit check.
 - Templates: limits notes (local only) and an exposure summary.
 
 ## Works with

@@ -50,7 +50,7 @@
     {
       "name": "exposure-assessment",
       "source": "./plugins/exposure-assessment",
-      "description": "Occupational exposure assessment: SEGs, sampling strategy, comparison to limits you supply, exposure categories, biological monitoring planning."
+      "description": "Occupational exposure assessment: SEGs, sampling strategy, comparison to exposure limits, sourced hazard files, exposure categories, biological monitoring planning."
     }
   ]
 }
